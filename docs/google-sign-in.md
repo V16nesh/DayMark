@@ -78,7 +78,7 @@ asks you to sign in again. Nothing is lost.
 2. Start Daymark in that folder:
 
    ```sh
-   npm start
+   npm run dev
    ```
 
 3. Open the settings. Under **Google account** there is now **Sign in with Google**.

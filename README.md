@@ -12,9 +12,8 @@ Free, open source, and your data stays on your computer.
 [Keep a copy in Google Drive](#keep-a-copy-in-google-drive) · [Your data](#your-data) ·
 [Help](#something-doesnt-work)
 
-> **Early version.** It is built and used on Linux. It is meant to run on Windows too, but
-> nobody has tried that yet. There is no download so far: you start it from the source
-> code, which takes four commands.
+> **Early version.** It is built and used on Linux. On Windows, automatic tests install it, start
+> it and remove it again, but no person has used it there yet.
 
 ## Install
 
@@ -23,44 +22,57 @@ You need two free programs first:
 - [Git](https://git-scm.com/downloads)
 - [Node.js](https://nodejs.org/) 22.12 or newer (npm comes with it)
 
-Then open a terminal and enter these four lines, one after the other:
+Then open a terminal (on Windows: **Command Prompt**) and enter these four lines, one after the other:
 
 ```sh
 git clone https://github.com/V16nesh/daymark.git
 cd daymark
 npm ci
-npm run dev
+npm run install-app
 ```
 
-`npm ci` downloads what Daymark needs, about 500 MB. After the last line the window opens.
-That's it.
+`npm ci` downloads what Daymark needs, about 500 MB. The last line builds the app and installs it,
+without administrator rights. That's it: from now on you open
+Daymark by clicking its icon.
 
-**Next time**, open a terminal in the `daymark` folder and enter `npm run dev`.
+- **Linux:** search for **Daymark** in your app menu.
+- **Windows:** the icon is on your desktop and in the start menu. The installer isn't signed, so
+  Windows may show a warning first.
 
-**To update:**
+**To update**, close Daymark, open a terminal in the `daymark` folder and enter:
 
 ```sh
 git pull
 npm ci
+npm run install-app
 ```
+
+**To remove it:** on Linux enter `npm run remove-app` in the same folder. On Windows use Settings >
+Apps > Installed apps. What you entered in Daymark stays on your computer; see
+[Your data](#your-data).
 
 <details>
-<summary><b>Would you rather have a normal app you can click on?</b></summary>
+<summary><b>Ubuntu, Debian and their relatives</b></summary>
 
-Build one yourself, on the system it is for:
+Recent Ubuntu versions block a feature that Daymark's protection needs, so there the app from the
+app menu may close at once with a message. Use the package instead. It brings a permission for
+Daymark only, and asks for your password:
 
 ```sh
-npm run build
-npx electron-builder --linux --publish never   # on Linux
-npx electron-builder --win --publish never     # on Windows
+npm run package
+sudo apt install ./dist/*.deb
 ```
 
-The result is in the `dist` folder:
+It builds, but nobody has installed it on a real Ubuntu yet.
 
-- **Linux, `.AppImage`:** one file. Make it executable and open it.
-- **Linux, `.deb`:** for Ubuntu, Debian and their relatives. It builds, but nobody has
-  installed it yet.
-- **Windows, `setup.exe`:** not tried yet. It isn't signed, so Windows may show a warning.
+</details>
+
+<details>
+<summary><b>Only try it, without installing</b></summary>
+
+```sh
+npm run dev
+```
 
 </details>
 
@@ -98,7 +110,7 @@ It needs a one-time setup, because Google wants every app to be registered. That
 1. Make your own `google-client.json`. The guide leads you through it:
    **[docs/google-sign-in.md](docs/google-sign-in.md)**
 2. Put the file into the `daymark` folder, next to `package.json`.
-3. Close Daymark and start it again with `npm run dev`.
+3. Close Daymark and enter `npm run install-app` in that folder, so that the app gets the file.
 4. Open the settings and click **Sign in with Google**. Finish in your browser.
 
 Do the same on your other computer, with the same file.
@@ -163,15 +175,15 @@ Set them up on each computer.
 
 ## Something doesn't work?
 
-- **"Electron uninstall" after `npm run dev`:** Electron's download is missing. Enter
-  `npx install-electron`, then `npm run dev` again.
+- **"Electron uninstall":** Electron's download is missing. Enter `npx install-electron`, then the
+  last command again.
 - **`npm ci` stops with an error:** check your Node.js version with `node --version`. It has to be
   22.12 or newer.
-- **Ubuntu: it closes at once and mentions a sandbox.** Recent Ubuntu versions block a feature that
-  Daymark's protection needs. Build the `.deb` as described under [Install](#install) and install
-  that; it brings a permission for Daymark only.
+- **Ubuntu: it closes at once and mentions a sandbox.** Use the package for Ubuntu, as described
+  under [Install](#install).
 - **"This version has no Google sign-in":** the `google-client.json` is missing or is in another
-  folder. Google Calendar works without it.
+  folder. Put it next to `package.json` and enter `npm run install-app` again. Google Calendar works
+  without it.
 - **Google no longer accepts the calendar address:** copy the secret address again and connect
   it once more.
 
@@ -181,6 +193,7 @@ use. Please don't paste your calendar address or your `google-client.json` there
 ## Work on it
 
 ```sh
+npm run dev
 npm run typecheck
 npm test
 ```

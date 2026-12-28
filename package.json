@@ -12,7 +12,10 @@
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "postinstall": "install-electron"
+    "postinstall": "install-electron",
+    "package": "electron-vite build && electron-builder --publish never",
+    "install-app": "npm run package && node tools/install-app.mjs",
+    "remove-app": "node tools/install-app.mjs --remove"
   },
   "dependencies": {
     "ical.js": "^2.2.1"

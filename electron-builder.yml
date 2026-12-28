@@ -42,11 +42,10 @@ linux:
   artifactName: Daymark-${version}-linux-${arch}.${ext}
 
 # A .deb must name a homepage and a maintainer with an address, and both are public.
-# The maintainer is a PLACEHOLDER: fill in a real one before the first release.
 extraMetadata:
   homepage: https://github.com/V16nesh/DayMark
 deb:
-  maintainer: Daymark contributors <maintainer@example.invalid>
+  maintainer: Vignesh Suresh <108655517+V16nesh@users.noreply.github.com>
 
 # Not signed, so Windows shows a SmartScreen warning on the first start.
 win:
