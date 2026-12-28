@@ -17,7 +17,31 @@ Free, open source, and your data stays on your computer.
 
 ## Install
 
-You need two free programs first:
+**[Download Daymark](https://github.com/V16nesh/DayMark/releases/latest)**, then choose the file for
+your computer under **Assets**:
+
+| Your computer | File | How to install |
+|---|---|---|
+| **Windows** | ends in `setup.exe` | Double-click it. The icon is then on your desktop and in the start menu. |
+| **Ubuntu, Debian** | ends in `.deb` | Open a terminal in the download folder and enter `sudo apt install ./Daymark-*.deb`. The icon is then in your app menu. |
+| **Other Linux** | ends in `.AppImage` | Allow it to run (file properties, or `chmod +x`), then double-click it. |
+
+- **"Windows protected your PC":** Windows shows this because the installer isn't signed. If you
+  downloaded it from the page above, click **More info**, then **Run anyway**.
+- **The AppImage doesn't start?** It needs FUSE 2. On Arch, for example, that is
+  `sudo pacman -S fuse2`.
+- **The `.deb` is new.** It builds, but nobody has installed it on a real Ubuntu yet.
+
+**To update**, close Daymark, then download and install the new version the same way.
+
+**To remove it:** on Windows use Settings > Apps > Installed apps. On Ubuntu and Debian enter
+`sudo apt remove daymark`. An AppImage you just delete. What you entered in Daymark stays on your
+computer; see [Your data](#your-data).
+
+### Or build it yourself
+
+You need this for the copy in Google Drive, or if you want to change Daymark. Install these two free
+programs first:
 
 - [Git](https://git-scm.com/downloads)
 - [Node.js](https://nodejs.org/) 22.12 or newer (npm comes with it)
@@ -32,49 +56,16 @@ npm run install-app
 ```
 
 `npm ci` downloads what Daymark needs, about 500 MB. The last line builds the app and installs it,
-without administrator rights. That's it: from now on you open
-Daymark by clicking its icon.
+without administrator rights. From then on you open Daymark by clicking its icon: on Linux in your
+app menu, on Windows on the desktop or in the start menu.
 
-- **Linux:** search for **Daymark** in your app menu.
-- **Windows:** the icon is on your desktop and in the start menu. The installer isn't signed, so
-  Windows may show a warning first.
-
-**To update**, close Daymark, open a terminal in the `daymark` folder and enter:
-
-```sh
-git pull
-npm ci
-npm run install-app
-```
-
-**To remove it:** on Linux enter `npm run remove-app` in the same folder. On Windows use Settings >
-Apps > Installed apps. What you entered in Daymark stays on your computer; see
-[Your data](#your-data).
-
-<details>
-<summary><b>Ubuntu, Debian and their relatives</b></summary>
-
-Recent Ubuntu versions block a feature that Daymark's protection needs, so there the app from the
-app menu may close at once with a message. Use the package instead. It brings a permission for
-Daymark only, and asks for your password:
-
-```sh
-npm run package
-sudo apt install ./dist/*.deb
-```
-
-It builds, but nobody has installed it on a real Ubuntu yet.
-
-</details>
-
-<details>
-<summary><b>Only try it, without installing</b></summary>
-
-```sh
-npm run dev
-```
-
-</details>
+- **To update**, close Daymark and enter `git pull`, `npm ci` and `npm run install-app` in the
+  `daymark` folder.
+- **To remove it** on Linux, enter `npm run remove-app` there. On Windows use Settings > Apps >
+  Installed apps.
+- **Recent Ubuntu versions** block a feature that Daymark's protection needs, so the app may close at
+  once. Enter `npm run package` and then `sudo apt install ./dist/*.deb` instead of the last line.
+- **Only try it**, without installing: `npm run dev`.
 
 ## Connect Google Calendar
 
@@ -105,7 +96,8 @@ You can connect up to six calendars.
 This is optional. It keeps a copy of your Daymark data in your own Google Drive and brings it
 to your other computers.
 
-It needs a one-time setup, because Google wants every app to be registered. That is free:
+It isn't in the downloads: you [build Daymark yourself](#or-build-it-yourself) and do a one-time
+setup, because Google wants every app to be registered. That is free:
 
 1. Make your own `google-client.json`. The guide leads you through it:
    **[docs/google-sign-in.md](docs/google-sign-in.md)**
@@ -179,10 +171,10 @@ Set them up on each computer.
   last command again.
 - **`npm ci` stops with an error:** check your Node.js version with `node --version`. It has to be
   22.12 or newer.
-- **Ubuntu: it closes at once and mentions a sandbox.** Use the package for Ubuntu, as described
-  under [Install](#install).
-- **"This version has no Google sign-in":** the `google-client.json` is missing or is in another
-  folder. Put it next to `package.json` and enter `npm run install-app` again. Google Calendar works
+- **Ubuntu: it closes at once and mentions a sandbox.** Use the `.deb` file, as described under
+  [Install](#install).
+- **"This version has no Google sign-in":** that is normal in the downloads. If you built Daymark
+  yourself, the `google-client.json` is missing or is in another folder. Put it next to `package.json` and enter `npm run install-app` again. Google Calendar works
   without it.
 - **Google no longer accepts the calendar address:** copy the secret address again and connect
   it once more.
