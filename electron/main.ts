@@ -10,7 +10,6 @@ import { Store } from './store'
 import { Sync } from './sync'
 import { findPlaces, isPlace, loadWeather } from './weather'
 
-const FILM = { width: 540, height: 960 }
 const MIN = { width: 420, height: 560 }
 const REFRESH = 10 * 60_000
 const CREDIT = 'https://open-meteo.com/'
@@ -43,9 +42,8 @@ let store: Store
 let feeds: Feeds
 let sync: Sync
 let place: Place | null = null
-let beforeFilm: { bounds: Electron.Rectangle; maximized: boolean } | null = null
 let lastLook = 0
-let menuState: MenuState = { muted: false, film: false }
+let menuState: MenuState = { muted: false }
 
 if (!app.requestSingleInstanceLock()) app.quit()
 else {
@@ -267,26 +265,10 @@ function createWindow(): void {
 
 function remember(): void {
   if (!win) return
-  const at = beforeFilm ?? { bounds: win.getNormalBounds(), maximized: win.isMaximized() }
   try {
-    store.write('window.json', { ...at.bounds, maximized: at.maximized })
+    store.write('window.json', { ...win.getNormalBounds(), maximized: win.isMaximized() })
   } catch (e) {
     console.error('Could not save the window size:', (e as Error).message)
-  }
-}
-
-function setFilm(on: boolean): void {
-  if (!win || on === !!beforeFilm) return
-  // They would be in the recording. Invisible, they still work.
-  if (WINDOWS) win.setTitleBarOverlay({ ...BUTTONS, symbolColor: on ? '#00000000' : BUTTONS.symbolColor })
-  if (on) {
-    beforeFilm = { bounds: win.getNormalBounds(), maximized: win.isMaximized() }
-    if (beforeFilm.maximized) win.unmaximize()
-    win.setContentSize(FILM.width, FILM.height)
-  } else if (beforeFilm) {
-    win.setBounds(beforeFilm.bounds)
-    if (beforeFilm.maximized) win.maximize()
-    beforeFilm = null
   }
 }
 
@@ -311,7 +293,6 @@ function menuItems(): MenuItemConstructorOptions[] {
   return [
     { label: 'Sync calendars now', click: () => void syncFeeds() },
     { type: 'separator' },
-    { label: 'Film mode (9:16)', type: 'checkbox', checked: s.film, click: command('film') },
     { label: 'Sound', type: 'checkbox', checked: !s.muted, click: command('mute') },
     { type: 'separator' },
     { label: 'Settings', click: command('settings') },
@@ -370,7 +351,6 @@ function wireIpc(): void {
   on('drive:cancel', () => sync.cancel())
   on('drive:sync', () => void sync.sync(true))
   on('autostart', (value: boolean) => setAutostart(value === true))
-  on('film', (value: boolean) => setFilm(value === true))
   on('state', (s: MenuState) => {
     menuState = s
     refreshTray()

@@ -1,4 +1,4 @@
-// Pictures of the whole dashboard with sample data: node tests/e2e/board.mjs <outDir> [wide settings sun snow noon half low calendar habits fitness health small empty film]
+// Pictures of the whole dashboard with sample data: node tests/e2e/board.mjs <outDir> [wide settings sun snow noon half low calendar habits fitness health small empty]
 import { mkdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
@@ -91,7 +91,6 @@ const shots = {
   async noon() { const p = await open(1440, 900, { sky: 'clear', hour: '12:20' }); await p.screenshot({ path: `${out}/noon.png` }) },
   async half() { const p = await open(955, 1074); await p.screenshot({ path: `${out}/half.png` }) },
   async empty() { const p = await open(1440, 900, { empty: true }); await p.screenshot({ path: `${out}/empty.png` }) },
-  async film() { const p = await open(540, 960); await p.evaluate(() => window.run('film')); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/film.png` }) },
 }
 const wanted = process.argv.slice(3)
 try {

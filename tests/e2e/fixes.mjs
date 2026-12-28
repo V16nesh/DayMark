@@ -205,7 +205,6 @@ try {
     })(),
     ...[[1200, 800], [1440, 900], [1920, 1010], [955, 1074], [540, 960]].map(async ([width, height]) => {
       const p = await open('2026-12-24', { viewport: { width, height } })
-      if (width === 540) await p.evaluate(() => window.run('film'))
       const covered = []
       let seen = 0
       for (let hour = 6; hour < 24; hour++) {

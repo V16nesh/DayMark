@@ -69,7 +69,6 @@ let money = saved.money
 let page: Page = 'today'
 let feeds: FeedData[] = native.feeds
 let weather: WeatherState = { weather: null, problem: null }
-let film = false
 let agendas = new Map<DayKey, AgendaItem[]>()
 
 const sound = new Sound()
@@ -238,7 +237,6 @@ for (const [name, [label, art]] of Object.entries(places)) {
 }
 function go(next: Page): void {
   windows.hide()
-  if (film) run('film')
   if (next === page) return
   page = next
   showPage()
@@ -266,7 +264,6 @@ showPage()
 
 const icons: Record<string, [label: string, art: string]> = {
   mute: ['Sound', '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'],
-  film: ['Film mode: 9:16 for recording', '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.500 18h3"/>'],
   settings: ['Settings', '<path d="M4 7h9M19 7h1M4 12h2M12 12h8M4 17h8M18 17h2"/><circle cx="16" cy="7" r="2.300"/><circle cx="9" cy="12" r="2.300"/><circle cx="15" cy="17" r="2.300"/>'],
 }
 for (const [name, [label, art]] of Object.entries(icons)) {
@@ -280,7 +277,7 @@ for (const [name, [label, art]] of Object.entries(icons)) {
   tools.append(b)
 }
 function markTools(): void {
-  const on: Record<string, boolean> = { mute: !settings.muted, film, settings: settingsOpen() }
+  const on: Record<string, boolean> = { mute: !settings.muted, settings: settingsOpen() }
   for (const b of tools.querySelectorAll('button')) if (b.dataset.name! in on) b.setAttribute('aria-pressed', String(on[b.dataset.name!]))
 }
 
@@ -294,7 +291,7 @@ function say(text: string | null, forMs = 0): void {
 
 // ---- commands ----------------------------------------------------------------
 
-const menuState = (): MenuState => ({ muted: settings.muted, film })
+const menuState = (): MenuState => ({ muted: settings.muted })
 function report(): void {
   bridge.state(menuState())
   markTools()
@@ -306,14 +303,6 @@ function run(c: Command): void {
     openSettings(!settingsOpen())
   } else if (c === 'mute') host.setSettings({ ...settings, muted: !settings.muted })
   else if (c === 'sync') void bridge.sync()
-  else if (c === 'film') {
-    if (!film) go('today')
-    film = !film
-    document.body.classList.toggle('film', film)
-    bridge.setFilm(film)
-    if (film) say('Press Esc to leave film mode.', 2200)
-    report()
-  }
 }
 
 // ---- pointer and keyboard ----------------------------------------------------
@@ -324,7 +313,6 @@ addEventListener('keydown', (e) => {
   if (e.defaultPrevented) return
   if (e.key === 'Escape') {
     if (windows.current()) windows.hide()
-    else if (film) run('film')
     else if (page !== 'today') go('today')
     return
   }

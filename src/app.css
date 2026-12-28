@@ -66,12 +66,6 @@ body.overlay-bar #bar { display: block; position: fixed; inset: 0 150px auto 0; 
   #scene { --inset: 20px; }
   #clock { width: 240px; height: 84px; }
 }
-/* 9:16 for recording: the day above, its events and habits below. */
-body.film #board { grid: '.' minmax(320px, 1fr) 'events' minmax(380px, 1.25fr) 'habits' 176px / 1fr; overflow: hidden; }
-body.film #board { --rail: 14px; padding-bottom: var(--between); }
-body.film #scene { --inset: 20px; }
-body.film .widget:not(#clock, #events, #habits), body.film #rail { display: none; }
-body.film #clock { width: 240px; height: 84px; }
 
 /* The way between the pages: a strip of glass at the left, or along the bottom of a narrow window. */
 #rail { position: fixed; z-index: 4; left: 14px; top: 50%; translate: 0 -50%; width: 64px; padding: 8px 5px; border-radius: 24px; display: grid; justify-items: center; gap: 6px;

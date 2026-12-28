@@ -11,7 +11,6 @@ const bridge: Bridge = {
   driveCancel: () => ipcRenderer.send('drive:cancel'),
   driveSync: () => ipcRenderer.send('drive:sync'),
   setAutostart: (on) => ipcRenderer.send('autostart', on),
-  setFilm: (on) => ipcRenderer.send('film', on),
   menu: (state) => ipcRenderer.send('menu', state),
   state: (state) => ipcRenderer.send('state', state),
   addFeed: (address) => ipcRenderer.invoke('feed:add', address),

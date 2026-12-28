@@ -62,14 +62,6 @@ try {
   if (installed && windows) await autostart(page).click()
   await page.keyboard.press('Escape')
   check(await soon(async () => !(await page.locator('#settings').isVisible())), 'and close')
-  if (windows) {
-    await page.locator('#tools [data-name=film]').click()
-    await page.waitForTimeout(3500)
-    screen('screen-film')
-    await page.keyboard.press('Escape')
-    await page.waitForTimeout(1500)
-    screen('screen-after-film')
-  }
   await app.close()
   ;({ app, page } = await launch())
   check((await page.locator('#todo').textContent()).includes('Test the app'), 'everything is still there after a restart')

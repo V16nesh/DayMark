@@ -1,11 +1,10 @@
 import type { FeedInfo } from './host'
 import type { Place, Weather } from './types'
 
-export type Command = 'mute' | 'film' | 'settings' | 'sync'
+export type Command = 'mute' | 'settings' | 'sync'
 
 export interface MenuState {
   muted: boolean
-  film: boolean
 }
 
 export interface FeedData extends FeedInfo {
@@ -70,7 +69,6 @@ export interface Bridge {
   /** Syncs now. After 'gone' it uploads everything again. */
   driveSync(): void
   setAutostart(on: boolean): void
-  setFilm(on: boolean): void
   menu(state: MenuState): void
   state(state: MenuState): void
   addFeed(address: string): Promise<string | null>

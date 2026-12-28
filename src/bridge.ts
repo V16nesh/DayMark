@@ -25,7 +25,6 @@ function browserBridge(): Bridge {
     sync: async () => {},
     findPlace: async () => [],
     setAutostart: none,
-    setFilm: none,
     menu: none,
     state: none,
     openCalendar: none,
