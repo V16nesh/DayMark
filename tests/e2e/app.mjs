@@ -1,10 +1,13 @@
-// Runs the built desktop app with throwaway data, twice: node tests/e2e/app.mjs <outDir>
+// Runs the built desktop app with throwaway data, twice: node tests/e2e/app.mjs <outDir> [the installed program]
+import { execFileSync } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import { _electron } from 'playwright-core'
 
 const out = process.argv[2] ?? 'test-output'
+const installed = process.argv[3]
+const windows = process.platform === 'win32'
 mkdirSync(out, { recursive: true })
 const data = mkdtempSync(join(tmpdir(), 'daymark-app-'))
 const saved = () => JSON.parse(readFileSync(join(data, 'calendar.json'), 'utf8'))
@@ -12,8 +15,20 @@ const check = (ok, what) => {
   console.log(ok ? 'ok  ' : 'FAIL', what)
   if (!ok) process.exitCode = 1
 }
+/** Slow computers get time; what is broken still fails. */
+async function soon(test) {
+  for (const end = Date.now() + 8000; ; await new Promise((r) => setTimeout(r, 100))) {
+    if (await Promise.resolve().then(test).catch(() => false)) return true
+    if (Date.now() > end) return false
+  }
+}
+/** The real screen, because the window buttons of Windows are not part of the page. */
+function screen(name) {
+  if (windows) execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save('${resolve(out, name)}.png')`])
+}
+const autostart = (page) => page.locator('.settings-switch', { hasText: 'Start with the computer' })
 async function launch() {
-  const app = await _electron.launch({ args: ['.'], env: { ...process.env, DAYMARK_DATA: data } })
+  const app = await _electron.launch({ ...(installed ? { executablePath: installed } : { args: ['.'] }), env: { ...process.env, DAYMARK_DATA: data } })
   app.process().stderr.on('data', (d) => /error/i.test(d) && console.log('stderr:', String(d).trim().slice(0, 240)))
   app.process().on('exit', (code, signal) => console.log(`     app ended: code ${code}, signal ${signal}`))
   const page = await app.firstWindow()
@@ -29,30 +44,39 @@ try {
   await page.screenshot({ path: `${out}/app-first.png` })
   await page.getByRole('textbox', { name: /to.?do|something/i }).first().fill('Test the app')
   await page.keyboard.press('Enter')
-  await page.waitForTimeout(300)
-  check(saved().todos.items[0]?.text === 'Test the app', 'a to-do is saved')
+  check(await soon(() => saved().todos.items[0]?.text === 'Test the app'), 'a to-do is saved')
   await page.keyboard.press('Escape')
   await page.locator('#nav [data-page=calendar]').click()
   await page.locator('.cal-new').click()
   await page.keyboard.type('Real event')
   await page.keyboard.press('Enter')
-  await page.waitForTimeout(700)
-  check(saved().events.items[0]?.title === 'Real event', 'an event is saved')
+  check(await soon(() => saved().events.items[0]?.title === 'Real event'), 'an event is saved')
   await page.screenshot({ path: `${out}/app-calendar.png` })
   await page.locator('#nav [data-page=today]').click()
   await page.locator('#tools [data-name=settings]').click()
   await page.waitForTimeout(700)
   check(await page.locator('#settings').isVisible(), 'the settings open')
   await page.screenshot({ path: `${out}/app-settings.png` })
+  screen('screen-settings')
+  // Only the installed program may start with the computer, and only on Windows does this test leave a trace that the uninstaller has to remove.
+  if (installed && windows) await autostart(page).click()
   await page.keyboard.press('Escape')
-  await page.waitForTimeout(500)
-  check(!(await page.locator('#settings').isVisible()), 'and close')
+  check(await soon(async () => !(await page.locator('#settings').isVisible())), 'and close')
+  if (windows) {
+    await page.locator('#tools [data-name=film]').click()
+    await page.waitForTimeout(3500)
+    screen('screen-film')
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(1500)
+    screen('screen-after-film')
+  }
   await app.close()
   ;({ app, page } = await launch())
   check((await page.locator('#todo').textContent()).includes('Test the app'), 'everything is still there after a restart')
   check((await page.locator('#events').textContent()).includes('Real event'), 'the event too')
   check((await page.evaluate(() => typeof window.require)) === 'undefined', 'the window has no access to Node')
-  if (process.platform !== 'win32') {
+  if (installed && windows) check((await autostart(page).getAttribute('aria-checked')) === 'true', 'and it still starts with the computer')
+  if (!windows) {
     const box = page.getByRole('textbox', { name: /to.?do|something/i }).first()
     chmodSync(data, 0o500)
     await box.fill('Written during trouble')
