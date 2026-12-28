@@ -13,7 +13,7 @@ Free, open source, and your data stays on your computer.
 [Help](#something-doesnt-work)
 
 > **Early version.** It is built and used on Linux. On Windows, automatic tests install it, start
-> it and remove it again, but no person has used it there yet.
+> it and remove it again, but it has only been tried on one real computer so far.
 
 ## Install
 
@@ -40,8 +40,7 @@ computer; see [Your data](#your-data).
 
 ### Or build it yourself
 
-You need this for the copy in Google Drive, or if you want to change Daymark. Install these two free
-programs first:
+You only need this if you want to change Daymark. Install these two free programs first:
 
 - [Git](https://git-scm.com/downloads)
 - [Node.js](https://nodejs.org/) 22.12 or newer (npm comes with it)
@@ -96,26 +95,23 @@ You can connect up to six calendars.
 This is optional. It keeps a copy of your Daymark data in your own Google Drive and brings it
 to your other computers.
 
-It isn't in the downloads: you [build Daymark yourself](#or-build-it-yourself) and do a one-time
-setup, because Google wants every app to be registered. That is free:
+1. Open the settings: the button with the three sliders, at the end of the navigation bar.
+2. Under **Google account**, click **Sign in with Google**.
+3. Your browser opens. Choose your Google account and allow the access. Daymark can only see the
+   copy it made itself, not your other files.
+4. Go back to Daymark. Do the same on your other computers.
 
-1. Make your own `google-client.json`. The guide leads you through it:
-   **[docs/google-sign-in.md](docs/google-sign-in.md)**
-2. Put the file into the `daymark` folder, next to `package.json`.
-3. Close Daymark and enter `npm run install-app` in that folder, so that the app gets the file.
-4. Open the settings and click **Sign in with Google**. Finish in your browser.
-
-Do the same on your other computer, with the same file.
-
-> **This part is new.** It has been tested with a stand-in for Google, not with the real one
-> yet. If a step in the guide is wrong, please
-> [open an issue](https://github.com/V16nesh/DayMark/issues).
+> **This part is new.** If something goes wrong, please
+> [open an issue](https://github.com/V16nesh/DayMark/issues) and say what Google or Daymark showed.
 
 - **Add a password if you want privacy.** Without one, Google could technically read the copy,
   including the Health and Money pages. With one, it is encrypted before it leaves your computer.
 - **A forgotten password can't be reset.** What is on your computer is not lost, though: you can
   delete the copy and start a new one.
-- Never publish your `google-client.json`. Git already leaves it out.
+
+**Did you build Daymark yourself?** Then the sign-in is missing at first, because the registration
+with Google isn't part of the source code. [docs/google-sign-in.md](docs/google-sign-in.md) shows how
+to get your own `google-client.json`. Never publish that file; Git already leaves it out.
 
 ## Add your town and birthday
 
@@ -173,9 +169,10 @@ Set them up on each computer.
   22.12 or newer.
 - **Ubuntu: it closes at once and mentions a sandbox.** Use the `.deb` file, as described under
   [Install](#install).
-- **"This version has no Google sign-in":** that is normal in the downloads. If you built Daymark
-  yourself, the `google-client.json` is missing or is in another folder. Put it next to `package.json` and enter `npm run install-app` again. Google Calendar works
-  without it.
+- **"This version has no Google sign-in":** you have version 0.1.1 or older, so
+  [download the new one](https://github.com/V16nesh/DayMark/releases/latest) and install it over the
+  old one. If you built Daymark yourself, put your `google-client.json` next to `package.json` and
+  enter `npm run install-app` again.
 - **Google no longer accepts the calendar address:** copy the secret address again and connect
   it once more.
 
