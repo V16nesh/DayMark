@@ -1,0 +1,103 @@
+.habits-kit { gap: calc(6 * var(--u)); }
+.habits-empty { flex: none; }
+.habits-empty p + p { margin-top: calc(3 * var(--u)); color: var(--text-2); }
+
+.habits-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(calc(60 * var(--u)), calc(150 * var(--u))); gap: calc(8 * var(--u)); margin: calc(-4 * var(--u)); padding: calc(4 * var(--u)); overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.habits-tile { container-type: size; position: relative; overflow: hidden; border-radius: var(--radius-s); background: var(--fill); color: var(--text-1); transition: color 0.3s; }
+.habits-done { color: var(--on-accent); }
+
+/* White spreads from the tick until it covers the tile. */
+.habits-veil { position: absolute; left: calc(24 * var(--u) - 130cqmax); top: calc(24 * var(--u) - 130cqmax); width: 260cqmax; height: 260cqmax; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(0); transition: transform 0.35s ease-in, opacity 0.35s; }
+.habits-done .habits-veil { opacity: 0.94; transform: none; transition: transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1), opacity 0.15s; }
+
+.habits-body { position: absolute; inset: 0; display: grid; padding: calc(8 * var(--u)) calc(12 * var(--u)); grid-template: 'tick name' auto 'tick streak' auto / auto minmax(0, 1fr); column-gap: calc(11 * var(--u)); align-content: center; }
+.habits-tick { grid-area: tick; align-self: center; width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-radius: 50%; }
+.kit .habits-tick:focus-visible { border-radius: 50%; outline-color: currentColor; }
+/* The whole tile ticks, except where the name and the remove button are. */
+.habits-tick::after { content: ''; position: absolute; inset: 0; }
+.habits-disc { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-2); transition: box-shadow 0.2s; }
+.habits-tile:not(.habits-done) .habits-tick:hover .habits-disc { box-shadow: inset 0 0 0 1.5px var(--text-1); }
+.habits-done .habits-disc { background: var(--on-accent); box-shadow: none; }
+.habits-disc .kit-icon { stroke: var(--accent); stroke-width: 2.4; opacity: 0; transition: opacity 0.2s; }
+.habits-done .habits-disc .kit-icon { opacity: 1; }
+
+.habits-label { grid-area: name; align-self: end; min-width: 0; display: flex; position: relative; z-index: 1; pointer-events: none; }
+.habits-name { pointer-events: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
+.kit .habits-name:focus-visible { outline-color: currentColor; outline-offset: -1px; }
+.habits-rename { pointer-events: auto; width: 100%; height: calc(26 * var(--u)); padding: 0 calc(8 * var(--u)); }
+.habits-done .habits-rename { background: color-mix(in srgb, var(--on-accent) 10%, transparent); outline-color: currentColor; }
+.habits-streak { grid-area: streak; font-size: var(--small); white-space: nowrap; color: var(--text-2); font-variant-numeric: tabular-nums; transition: color 0.3s; }
+.habits-done .habits-streak { color: color-mix(in srgb, var(--on-accent) 76%, transparent); }
+.habits-weeks { display: none; }
+
+.habits-slot { position: absolute; z-index: 2; top: calc(4 * var(--u)); right: calc(4 * var(--u)); }
+.habits-slot .kit-remove { min-width: calc(24 * var(--u)); height: calc(24 * var(--u)); color: inherit; opacity: 0; transition: opacity 0.18s; }
+.habits-slot .kit-asking { color: var(--on-accent); }
+.habits-done .habits-slot .kit-asking { background: var(--on-accent); color: var(--accent); }
+.habits-slot .kit-icon { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+.habits-tile:is(:hover, :focus-within) .kit-remove { opacity: 0.8; }
+.habits-tile .kit-remove:is(:hover, :focus-visible, .kit-asking) { opacity: 1; }
+
+/* A tile with some height: tick and streak on top, the name along the bottom. */
+@container (min-height: 78px) {
+  .habits-body { grid-template: 'tick streak' auto 'weeks weeks' 1fr 'name name' auto / auto minmax(0, 1fr); align-content: stretch; padding: calc(12 * var(--u)); column-gap: calc(9 * var(--u)); }
+  .habits-streak { align-self: center; }
+  .habits-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+}
+@container (min-height: 62px) and (max-height: 77.9px) {
+  .habits-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+}
+@container (max-width: 160px) and (max-height: 77.9px) {
+  .habits-body { padding: calc(6 * var(--u)) calc(8 * var(--u)); column-gap: calc(7 * var(--u)); }
+  .habits-tick { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .habits-name { font-stretch: 90%; }
+}
+/* Room for the last five weeks. */
+@container (min-height: 132px) and (min-width: 120px) {
+  .habits-weeks { grid-area: weeks; align-self: center; display: grid; grid: repeat(5, calc(4 * var(--u))) / repeat(7, calc(4 * var(--u))); gap: calc(4 * var(--u)) calc(7 * var(--u)); }
+  .habits-weeks i { border-radius: 50%; background: currentColor; opacity: 0.22; }
+  .habits-weeks .habits-before { opacity: 0.1; }
+  .habits-weeks .habits-marked { opacity: 1; }
+  .habits-weeks .habits-here:not(.habits-marked) { background: none; opacity: 0.8; }
+  .habits-weeks .habits-here { outline: 1px solid currentColor; outline-offset: calc(1.5 * var(--u)); }
+}
+
+/* The quiet tile that adds one. */
+.habits-tile.habits-new { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.habits-plus { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(6 * var(--u)); border-radius: inherit; color: var(--text-2); transition: color 0.2s; }
+.habits-plus:hover { color: var(--text-1); }
+.kit .habits-plus:focus-visible { outline-offset: -2px; border-radius: inherit; }
+.habits-form { position: absolute; inset: 0; display: flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(8 * var(--u)); }
+.habits-form input { flex: 1; }
+.habits-form .kit-primary { padding: 0 calc(12 * var(--u)); }
+@container (min-height: 78px) and (max-width: 200px) {
+  .habits-form { flex-direction: column; align-items: stretch; justify-content: center; }
+  .habits-form input { flex: none; }
+  .habits-form .kit-primary { height: calc(28 * var(--u)); text-align: center; }
+}
+
+/* Nothing here yet: one modest tile under, or beside, the invitation. */
+.habits-empty:not([hidden]) + .habits-tiles { grid-template-columns: minmax(0, calc(230 * var(--u))); grid-auto-rows: minmax(calc(46 * var(--u)), calc(60 * var(--u))); }
+
+/* Very narrow: one column. */
+@container (max-width: 300px) { .habits-tiles { grid-template-columns: 1fr; grid-auto-rows: minmax(calc(50 * var(--u)), 1fr); } }
+/* The strip: heading at the side, tiles in one row, or in two when it is short of width. */
+@container (max-height: 200px) and (min-width: 480px) {
+  .habits-kit { flex-direction: row; align-items: stretch; gap: calc(14 * var(--u)); }
+  .habits-kit .kit-head { flex-direction: column; align-items: flex-start; justify-content: center; width: calc(82 * var(--u)); }
+  .habits-kit .kit-title { flex: none; }
+  .habits-empty { align-self: center; max-width: 52cqw; }
+  .habits-headline { font-size: calc(20 * var(--u)); }
+  .habits-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(calc(46 * var(--u)), 1fr); }
+  .habits-empty:not([hidden]) + .habits-tiles { grid-template-columns: minmax(0, calc(210 * var(--u))); align-content: center; }
+}
+@container (max-height: 200px) and (min-width: 480px) and (max-width: 620px) {
+  .habits-kit { gap: calc(8 * var(--u)); }
+  .habits-kit .kit-head { width: calc(62 * var(--u)); }
+  .habits-tiles { gap: calc(6 * var(--u)); }
+}
+@container (max-height: 200px) and (min-width: 680px) {
+  .habits-tiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(calc(128 * var(--u)), calc(210 * var(--u))); grid-template-rows: minmax(0, 1fr); overflow: auto hidden; }
+  .habits-empty:not([hidden]) + .habits-tiles { grid-template-columns: none; grid-template-rows: minmax(0, calc(60 * var(--u))); align-content: center; }
+}
+@container (min-width: 480px) and (min-height: 201px) { .habits-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

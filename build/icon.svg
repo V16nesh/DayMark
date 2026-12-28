@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0.15" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#6fb4f2"/><stop offset="0.52" stop-color="#6485e6"/><stop offset="1" stop-color="#7b58cf"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.34"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.18"/><stop offset="1" stop-color="#fff" stop-opacity="0.4"/></linearGradient>
+    <radialGradient id="glow" cx="256" cy="300" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="tile"><rect x="24" y="24" width="464" height="464" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="24" y="24" width="464" height="464" fill="url(#sky)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#shine)"/>
+    <rect x="24" y="24" width="464" height="276" fill="url(#glow)"/>
+  </g>
+  <rect x="27" y="27" width="458" height="458" rx="109" fill="none" stroke="url(#edge)" stroke-width="6"/>
+  <!-- A sun on the horizon, and its light on the water. -->
+  <path d="M164 300a92 92 0 0 1 184 0z" fill="#fff"/>
+  <g stroke="#fff" stroke-width="14" stroke-linecap="round"><path d="M104 300H408"/><path d="M172 344H340" stroke-opacity="0.6"/><path d="M216 386H296" stroke-opacity="0.35"/></g>
+</svg>

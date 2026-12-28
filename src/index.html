@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws://localhost:*; object-src 'none'; base-uri 'none'" />
+    <title>Daymark</title>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <main id="board">
+      <section id="scene" aria-label="Today as a timeline"></section>
+      <section id="clock" class="widget" aria-label="Clock and weather"></section>
+      <section id="month" class="widget" aria-label="Month"></section>
+      <section id="events" class="widget" aria-label="Events"></section>
+      <section id="todo" class="widget" aria-label="To-do"></section>
+      <section id="habits" class="widget" aria-label="Habits"></section>
+      <section id="focus" class="widget" aria-label="Focus timer"></section>
+    </main>
+    <div id="pages" hidden>
+      <section id="page-calendar" class="page" aria-label="Calendar" hidden></section>
+      <section id="page-habits" class="page" aria-label="Habits" hidden></section>
+      <section id="page-fitness" class="page" aria-label="Fitness" hidden></section>
+      <section id="page-health" class="page" aria-label="Health" hidden></section>
+      <section id="page-money" class="page" aria-label="Money" hidden></section>
+    </div>
+    <div id="rail">
+      <nav id="nav" aria-label="Pages"></nav>
+      <div id="tools" role="toolbar" aria-label="App"></div>
+    </div>
+    <div id="veil" hidden></div>
+    <section id="settings" role="dialog" aria-modal="true" aria-label="Settings" hidden></section>
+    <section id="composer" role="dialog" aria-modal="true" aria-label="Event" hidden></section>
+    <p id="hint" role="status"></p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

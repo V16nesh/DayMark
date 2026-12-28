@@ -1,0 +1,79 @@
+.health { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+/* These two stand in the page's own heading, outside of .log. */
+.health-head { --u: 1px; flex-wrap: wrap; font: 500 14.5px/1.4 var(--text); }
+.health-head button { padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.health-day .log-value { min-width: 104px; }
+.health-begin { grid-column: 1 / -1; font-size: 17px; }
+.health-fine { grid-column: 1 / -1; padding: 6px 4px !important; }
+.health-foot { justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.health .log-big { min-height: 38px; }
+
+.health-glasses { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; }
+.health-glass { display: grid; place-items: center; height: 54px; border-radius: 13px !important; transition: background-color 0.2s; }
+.health-glass:hover { background: var(--fill); }
+.health-glass .kit-icon { width: 36px; height: 36px; stroke-width: 1.2; }
+.glass-water { fill: #fff; stroke: none; opacity: 0; transform: scaleY(0.2); transform-origin: 0 19.700px; transition: opacity 0.25s, transform 0.45s var(--settle); }
+[aria-pressed='true'] > * > .glass-water { opacity: 0.92; transform: none; }
+.glass-more { opacity: 0; transition: opacity 0.2s; }
+.health-glass.next .glass-more { opacity: 1; }
+
+.health-sleep .log-chip { min-width: 40px; padding: 0 10px !important; }
+.health-sleep .log-value { min-width: 58px; font-weight: 500; color: var(--text-2); }
+.health-sleep .log-bars { height: 116px; margin-top: auto; }
+
+.health .health-moods { display: grid; grid-template-columns: repeat(5, 1fr); }
+.health .health-moods .log-chip { flex-direction: column; gap: 6px; height: 86px; min-width: 0; padding: 0 2px !important; border-radius: 17px; font-size: 13px; }
+.health-moods .kit-icon { width: 34px; height: 34px; stroke-width: 1.3; }
+.health-mood-days { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.health-mood-days div { display: grid; justify-items: center; align-content: end; gap: 8px; color: var(--text-2); font-size: 12.5px; }
+.health-mood-days .now { color: var(--text-1); font-weight: 600; }
+.health-mood-days .kit-icon { width: 24px; height: 24px; stroke-width: 1.4; }
+.health-mood-days i { width: 6px; height: 6px; margin: 9px; border-radius: 50%; background: var(--fill-strong); }
+
+.health-medicines { grid-column: span 2; }
+.health-doses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.health-dose { display: flex; align-items: center; gap: 13px; width: 100%; height: 100%; min-height: 60px; padding: 10px 14px !important; border-radius: 16px; background: var(--fill) !important; text-align: left; transition: background-color 0.2s; }
+.health-dose:hover { background: var(--fill-strong) !important; }
+.health-tick { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-2); }
+.health-tick .kit-icon { opacity: 0; stroke-width: 2.2; }
+[aria-checked='true'] > .health-tick { background: #fff; color: var(--on-accent); box-shadow: none; }
+[aria-checked='true'] > .health-tick .kit-icon { opacity: 1; }
+.health-clock { flex: none; min-width: 62px; font-variant-numeric: tabular-nums; }
+.health-dose-words { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; }
+.health-dose-name { font-weight: 600; }
+.health-list { display: grid; margin-top: -8px !important; }
+.health-medicine { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
+.health-medicine:first-child { border-top: 0; }
+.health-medicine .kit-quiet { min-width: 34px; height: 34px; }
+
+/* Where the form goes. Without it, no gap. */
+.health-medicines > div:empty { display: none; }
+.health-times { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 24px; }
+.health-time { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.health-time > .time { flex: 1; }
+.health-time-remove { height: 36px !important; }
+.health-remind { display: flex; align-items: center; gap: 10px; width: fit-content; cursor: pointer; }
+.health-remind input { width: 20px; height: 20px; margin: 0; padding: 0; accent-color: #fff; cursor: pointer; }
+
+.health-weigh input { width: 82px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.health-weigh .log-chips { gap: 4px; }
+.health-weigh .kit-plain { padding: 4px 2px !important; }
+.health-weight .kit-note:empty { display: none; }
+.health-plot { position: relative; flex: 1; min-height: 130px; margin-right: 6px; border-block: 1px solid var(--line); }
+.health-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.health-plot path { fill: none; stroke: #ffffffc4; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.health-dot { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #1b2f66; pointer-events: none; }
+.health-high, .health-low { position: absolute; left: 0; color: var(--text-2); font-size: 12px; line-height: 1; pointer-events: none; font-variant-numeric: tabular-nums; }
+.health-high { top: 6px; } .health-low { bottom: 6px; }
+.health-plot-foot { justify-content: space-between; margin-top: -8px; color: var(--text-2); font-size: 12.5px; }
+
+@container (max-width: 1080px) {
+  .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .health-water, .health-weight { grid-column: 1 / -1; }
+}
+@container (max-width: 640px) {
+  .health { grid-template-columns: minmax(0, 1fr); }
+  .health-medicines { grid-column: 1; }
+  .health-head h1 { flex: 1 0 100%; }
+  .health-day { flex: 1; }
+}

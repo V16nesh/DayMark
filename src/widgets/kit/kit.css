@@ -1,0 +1,60 @@
+/*
+ * Shared pieces for widgets: wrapper, heading, fields, buttons, scrolling.
+ * White on clear glass: three strengths of text, one fill, one hairline.
+ * The wrapper sets --u, which grows gently with the widget.
+ */
+.kit { --u: clamp(0.94px, calc(0.72px + 0.09cqmin), 1.16px); --small: calc(12.5 * var(--u)); position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--gap, 18px); color: var(--text-1); font: 500 calc(14 * var(--u)) / 1.36 var(--text); }
+.kit [hidden] { display: none !important; }
+:where(.kit) :where(button, input, select) { font: inherit; color: inherit; margin: 0; -webkit-app-region: no-drag; }
+:where(.kit) :where(button) { padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+:where(.kit) :where(h2, h3, p, ul, ol) { margin: 0; padding: 0; list-style: none; font-weight: inherit; font-size: inherit; }
+.kit :focus-visible { outline: 2px solid var(--text-1); outline-offset: 2px; border-radius: calc(6 * var(--u)); }
+.kit-icon { display: block; width: calc(17 * var(--u)); height: calc(17 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.kit-head { flex: none; display: flex; align-items: center; gap: calc(4 * var(--u)); min-height: calc(28 * var(--u)); }
+.kit-title { flex: 1; min-width: 0; font: 600 calc(15 * var(--u)) / 1.2 var(--text); }
+/* A heading that leads to its own page. */
+.kit-open { display: inline-flex; align-items: center; gap: calc(3 * var(--u)); }
+.kit-open::after { content: ''; width: calc(6 * var(--u)); height: calc(6 * var(--u)); margin-left: calc(2 * var(--u)); border: solid var(--text-3); border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); transition: border-color 0.2s, transform 0.2s; }
+.kit-open:hover::after { border-color: var(--text-1); transform: translateX(calc(2 * var(--u))) rotate(45deg); }
+.kit-headline { font: 500 clamp(18px, 6cqw, 25px) / 1.2 var(--text); letter-spacing: -0.015em; }
+.kit-aside { font-size: var(--small); color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+.kit-line { display: flex; align-items: center; gap: calc(8 * var(--u)); }
+:where(.kit) :where(input, select) { min-width: 0; height: calc(34 * var(--u)); padding: 0 calc(12 * var(--u)); border: 1px solid transparent; border-radius: calc(11 * var(--u)); background: var(--fill); user-select: text; transition: border-color 0.2s; }
+:where(.kit) :where(input, select):hover { border-color: var(--line); }
+.kit :is(input, select):focus-visible { outline-width: 1.5px; outline-offset: -1px; border-radius: calc(11 * var(--u)); }
+.kit ::placeholder { color: var(--text-2); opacity: 1; }
+.kit option { background: #2b3a5c; color: #fff; }
+.kit-primary { flex: none; height: calc(34 * var(--u)); padding: 0 calc(16 * var(--u)); border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: opacity 0.2s, transform 0.12s; }
+.kit .kit-primary:focus-visible { border-radius: 999px; }
+.kit-primary:hover { opacity: 0.88; }
+.kit-primary:active { transform: scale(0.97); }
+.kit-primary:disabled { opacity: 0.55; cursor: default; }
+.kit-quiet { flex: none; display: grid; place-items: center; min-width: calc(26 * var(--u)); height: calc(26 * var(--u)); color: var(--text-2); transition: color 0.2s; }
+.kit-plain { padding: calc(4 * var(--u)) calc(2 * var(--u)); color: var(--text-2); font-size: var(--small); transition: color 0.2s; }
+:is(.kit-quiet, .kit-plain):hover { color: var(--text-1); }
+.kit-link { text-decoration: underline; text-decoration-color: var(--text-3); text-underline-offset: 0.25em; color: var(--text-1); }
+.kit-fine, .kit-note { color: var(--text-2); font-size: var(--small); }
+.kit-note:not(:empty) { padding-top: calc(6 * var(--u)); }
+.kit-problem { color: var(--text-1); font-weight: 600; }
+
+/* Small round choices, one tap each. */
+.kit-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kit-chip { height: 34px; padding: 0 13px; border-radius: 99px; background: var(--fill); font-size: 13.5px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; transition: background-color 0.2s, color 0.2s; }
+.kit .kit-chip:focus-visible { border-radius: 99px; }
+.kit-chip:hover { background: var(--fill-strong); }
+.kit-chip:is([aria-pressed='true'], .kit-set) { background: var(--accent); color: var(--on-accent); }
+.kit-chip[aria-expanded='true']:not(.kit-set) { background: var(--fill-strong); }
+
+/* A remove button that asks "Remove?" before it acts. */
+.kit-ask, .kit-asking .kit-icon { display: none; }
+.kit-asking .kit-ask { display: inline; }
+.kit-remove.kit-asking { padding: 0 calc(10 * var(--u)); border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: var(--small); font-weight: 600; }
+
+/* Lists fade out at both ends instead of showing a scrollbar. The padding keeps resting content clear of the fade. */
+.kit-scroll { --fade: calc(12 * var(--u)); flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; padding: var(--fade) 0; mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - 1.5 * var(--fade)), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kit, .kit * { transition: none !important; }
+}

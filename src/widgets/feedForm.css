@@ -1,0 +1,3 @@
+/* Used by both the events and the settings widget. */
+.feed-form .feed-label { display: block; margin: 0 0 calc(5 * var(--u)); }
+.feed-form .feed-input { flex: 1; }

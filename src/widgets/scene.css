@@ -1,0 +1,50 @@
+/* The sky fills the whole window; this section is the timeline in front of it. */
+#scene { z-index: 0; }
+.scene-canvas { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+.scene-flat .scene-canvas { display: none; }
+
+.scene-head { position: absolute; top: 26px; left: var(--inset); right: 24px; pointer-events: none; text-shadow: 0 0 14px #14265266, 0 1px 3px #14265266; }
+.scene-hello { margin: 0; font: 500 clamp(26px, 2.5vw, 40px) / 1.1 var(--text); letter-spacing: -0.03em; }
+.scene-line { margin: 7px 0 0; font-size: 14px; color: var(--text-2); }
+.scene-line b { display: block; font-weight: 500; color: var(--text-1); }
+.scene-days { display: flex; gap: 6px; margin-top: 10px; }
+.scene-days span { padding: 2px 10px; border-radius: 99px; background: var(--fill-strong); font-size: 12px; text-shadow: none; }
+
+/* Everything on the timeline is placed from its left end. */
+.scene-time { position: absolute; inset: 0 26px 0 var(--inset); touch-action: none; }
+.scene-tick { position: absolute; bottom: 24px; translate: -50% 0; color: #fff; text-shadow: 0 0 8px #14265299, 0 1px 3px #14265299; font-size: 11.5px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; transition: opacity 0.25s; }
+.scene-tick.near { opacity: 0; }
+
+.scene-sign { position: absolute; bottom: 64px; width: 0; pointer-events: none; transition: opacity 0.3s; }
+.scene-string { position: absolute; bottom: 0; left: 0; width: 1px; background: linear-gradient(#ffffff8c, #ffffff14); }
+.scene-span { position: absolute; bottom: -1px; left: 0; height: 2px; border-radius: 2px; background: #ffffffb3; }
+.scene-card { position: absolute; height: 56px; padding: 9px 16px 0; border-radius: 5px 18px 18px; background: #17295cc4; box-shadow: inset 0 0 0 1px #ffffff38; backdrop-filter: blur(14px) saturate(1.3); font-size: 15.5px; line-height: 20px; white-space: nowrap; overflow: hidden; transition: background-color 0.3s, color 0.3s; }
+.scene-sign.shifted .scene-card { border-radius: 18px; }
+.scene-card { pointer-events: auto; cursor: pointer; }
+.scene-card::before { content: ''; position: absolute; left: 6px; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--c); }
+.scene-card b { display: block; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.scene-card small { display: block; line-height: 17px; font-size: 13px; opacity: 0.9; font-variant-numeric: tabular-nums; }
+.scene-sign.past { opacity: 0.84; }
+.scene-sign.now .scene-card { background: #fffffff0; color: var(--on-accent); }
+
+.scene-now { position: absolute; top: 0; bottom: 0; width: 0; }
+.scene-now::before { content: ''; position: absolute; left: -0.5px; top: 122px; bottom: 46px; width: 1px; background: linear-gradient(transparent, #ffffffb3 60%); pointer-events: none; }
+/* The handle lies over the time, a little larger than what is seen. */
+.scene-sun { position: absolute; z-index: 1; left: -46px; bottom: 12px; width: 92px; height: 40px; padding: 0; border: 0; border-radius: 99px; background: none; cursor: grab; touch-action: none; }
+.scene-sun:focus-visible { outline: none; }
+.scene-sun:hover + .scene-clock, .scrubbing .scene-clock { scale: 1.1; }
+.scene-sun:focus-visible + .scene-clock { outline: 2px solid #fff; outline-offset: 3px; }
+.scene-disc { position: absolute; z-index: 1; left: -32px; top: -32px; width: 64px; height: 64px; border-radius: 50%; cursor: grab; touch-action: none; }
+.scrubbing, .scrubbing * { cursor: grabbing !important; }
+.scene-clock { position: absolute; bottom: 20px; left: 0; translate: -50% 0; padding: 3px 11px; border-radius: 99px; background: #fff; color: var(--on-accent); font: 600 12px/1.5 var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; transition: scale 0.25s var(--settle); }
+
+.scene-light { position: absolute; width: 40px; height: 40px; translate: -50% 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.scene-light::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #ffffff8c; transition: opacity 0.4s, scale 0.3s var(--settle); }
+.scene-light[aria-pressed='true']::before { opacity: 0; }
+.scene-light:hover::before { scale: 1.25; }
+.scene-light span { position: absolute; bottom: 100%; left: 50%; translate: -50% 6px; padding: 5px 12px; border-radius: 12px; background: #fff; color: var(--on-accent); font: 550 12.5px/1.3 var(--text); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.18s, translate 0.3s var(--settle); }
+.scene-light small { display: block; font-size: 11px; font-weight: 450; opacity: 0.7; }
+.scene-light:is(:hover, :focus-visible) { z-index: 3; }
+.scene-light:is(:hover, :focus-visible) span { opacity: 1; translate: -50% 0; }
+
+@media (prefers-reduced-motion: reduce) { .scene-clock, .scene-light::before, .scene-light span, .scene-tick, .scene-card, .scene-sign { transition: none; } }

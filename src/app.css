@@ -1,0 +1,128 @@
+/* Shared look. Widgets use these variables and classes, and keep their own rules in their own file. */
+:root {
+  color-scheme: dark;
+  --text-1: #fff;
+  --text-2: #ffffffdb;
+  --text-3: #ffffffa3;
+  --line: #ffffff2b;
+  --fill: #ffffff17;
+  --fill-strong: #ffffff38;
+  --accent: #fff;
+  --on-accent: #1b2540;
+  --event-blue: #8fb8ff;
+  --event-gold: #ffd27a;
+  --event-rose: #ff9fb2;
+  --event-green: #8fe0b0;
+  --event-violet: #c3a6ff;
+  --radius: 26px;
+  --radius-s: 14px;
+  --text: 'Daymark Text', system-ui, sans-serif;
+  --settle: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --spring: cubic-bezier(0.25, 1.35, 0.4, 1);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #0a1130; }
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--text-1); font: 450 14px/1.4 var(--text); user-select: none; -webkit-font-smoothing: antialiased; }
+input, textarea { user-select: text; }
+button, input { font: inherit; color: inherit; }
+
+#board { --gap: 18px; --between: 14px; --rail: 90px; position: fixed; inset: 0; display: grid; gap: var(--between); padding: 0 var(--between) var(--between) var(--rail); overflow: hidden auto; scrollbar-width: none; }
+/* Windows puts its buttons in the top corner. */
+body.overlay-bar #board { padding-top: 26px; }
+body.overlay-bar #bar { display: block; position: fixed; inset: 0 150px auto 0; height: 26px; z-index: 4; -webkit-app-region: drag; }
+#bar { display: none; }
+
+/* Clear frosted glass: a little shade for the words, a bright upper edge, and the sky behind it. */
+.widget { container-type: size; position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.widget, .glass { border-radius: var(--radius);
+  background: linear-gradient(160deg, #ffffff1c, #ffffff0a 45%, #ffffff0f), #14265270;
+  backdrop-filter: blur(26px) saturate(1.35);
+  box-shadow: inset 0 0 0 1px #ffffff24, inset 0 1px 0 #ffffff3d, 0 12px 32px #0a113029; }
+#month { padding: var(--gap); }
+#clock { background: none; box-shadow: none; backdrop-filter: none; border-radius: 0; overflow: visible; pointer-events: none; }
+#clock :is(a, button) { pointer-events: auto; }
+
+/* The timeline lies behind the clock, from edge to edge. */
+#scene { grid-area: 1 / 1 / 2 / -1; position: relative; margin: 0 calc(-1 * var(--between)) 0 calc(-1 * var(--rail)); min-height: 0; --inset: calc(var(--rail) + 14px); }
+#clock { grid-area: 1 / 1 / 2 / -1; justify-self: end; margin: 14px 4px 0 0; width: 430px; height: 112px; }
+#habits { grid-area: habits; } #events { grid-area: events; } #todo { grid-area: todo; } #month { grid-area: month; } #focus { grid-area: focus; }
+
+/* The events are the largest card in every layout. */
+#board { grid: '. . . .' minmax(330px, 1.1fr) 'events habits habits habits' 142px 'events month todo focus' minmax(270px, 1fr) / 1.9fr 0.95fr 1fr 0.82fr; }
+
+/* A lower window: tighter rows, so everything still fits without scrolling. */
+@media (min-width: 1180px) and (max-height: 899px) {
+  #board { grid-template-rows: minmax(304px, 1.1fr) 124px minmax(230px, 1fr); }
+}
+@media (max-width: 1179px) {
+  #board { grid: '. . .' minmax(304px, 1fr) 'events events month' minmax(256px, 0.9fr) 'events events focus' 186px 'todo habits habits' 164px / 1fr 1fr 1fr; }
+  #clock { width: 330px; height: 100px; }
+}
+@media (max-width: 759px) {
+  #board { grid: '.' 330px 'events' 480px 'habits' 290px 'month' 320px 'todo' 300px 'focus' 320px / 1fr; }
+  #board { --rail: 14px; padding-bottom: 88px; }
+  #scene { --inset: 20px; }
+  #clock { width: 240px; height: 84px; }
+}
+/* 9:16 for recording: the day above, its events and habits below. */
+body.film #board { grid: '.' minmax(320px, 1fr) 'events' minmax(380px, 1.25fr) 'habits' 176px / 1fr; overflow: hidden; }
+body.film #board { --rail: 14px; padding-bottom: var(--between); }
+body.film #scene { --inset: 20px; }
+body.film .widget:not(#clock, #events, #habits), body.film #rail { display: none; }
+body.film #clock { width: 240px; height: 84px; }
+
+/* The way between the pages: a strip of glass at the left, or along the bottom of a narrow window. */
+#rail { position: fixed; z-index: 4; left: 14px; top: 50%; translate: 0 -50%; width: 64px; padding: 8px 5px; border-radius: 24px; display: grid; justify-items: center; gap: 6px;
+  background: linear-gradient(160deg, #ffffff1c, #ffffff0a 45%), #1426528c; backdrop-filter: blur(26px) saturate(1.35); box-shadow: inset 0 0 0 1px #ffffff24, inset 0 1px 0 #ffffff3d, 0 12px 32px #0a113029; }
+#nav { display: grid; gap: 3px; width: 100%; }
+#nav button { display: grid; justify-items: center; gap: 3px; width: 100%; padding: 7px 0 6px; border: 0; border-radius: 17px; background: none; color: var(--text-2); font-size: 10.5px; font-weight: 500; line-height: 1.2; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+#nav button:hover { background: var(--fill); color: var(--text-1); }
+#nav button[aria-current] { background: #fff; color: var(--on-accent); }
+#rail svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#tools { display: grid; justify-items: center; padding-top: 6px; border-top: 1px solid var(--line); }
+
+/* A page lies over the sky in place of the dashboard. */
+#board.away > * { visibility: hidden; }
+#board.away .scene-canvas { visibility: visible; }
+.page { position: fixed; inset: 0; z-index: 2; overflow: hidden auto; scrollbar-width: none; padding: 26px 26px 26px 104px; background: linear-gradient(#0f1d4a8c, #0f1d4ab8); container-type: inline-size; }
+.page-head { display: flex; align-items: center; gap: 12px; min-height: 46px; margin-bottom: 18px; }
+.page-head h1 { flex: 1; margin: 0; font: 500 34px/1.15 var(--text); letter-spacing: -0.03em; }
+body.overlay-bar .page { padding-top: 48px; }
+@media (max-width: 759px) {
+  #rail { inset: auto 14px 14px; translate: none; width: auto; display: flex; padding: 5px 6px; background: #1b2f63e6; }
+  #nav { flex: 1; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  #tools { padding: 0 0 0 4px; border-top: 0; border-left: 1px solid var(--line); }
+  #tools :not([data-name=settings], svg, svg *) { display: none; }
+  .page { padding: 20px 14px 96px; }
+}
+
+#veil { position: fixed; inset: 0; z-index: 5; background: #0a11304d; }
+#settings { --from: translateX(26px) scale(0.98); top: 14px; right: 14px; width: min(360px, calc(100vw - 28px)); height: min(640px, calc(100vh - 28px)); container-type: size; }
+#composer { inset: 0; margin: auto; width: min(560px, calc(100vw - 28px)); height: fit-content; max-height: calc(100vh - 28px); }
+#settings, #composer { position: fixed; z-index: 6; border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(160deg, #ffffff1f, #ffffff0a 45%), #142652a6; backdrop-filter: blur(34px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px 0 #ffffff4d, 0 24px 60px #0a113066; }
+
+/* Below the buttons of Windows. */
+body.overlay-bar #settings { top: 40px; height: min(640px, calc(100vh - 54px)); }
+body.overlay-bar #composer { top: 26px; }
+body.overlay-bar :is(#composer, .kit.composer) { max-height: calc(100vh - 54px); }
+
+.sparks { position: fixed; z-index: 7; pointer-events: none; }
+.sparks i { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #ffffffb3; }
+
+#tools button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-3); cursor: pointer; transition: color 0.2s, background-color 0.2s, transform 0.25s var(--spring); }
+#tools button:hover { color: var(--text-1); background: var(--fill); }
+#tools button:active { transform: scale(0.9); }
+#tools button[aria-pressed='true'] { color: var(--text-1); }
+#tools svg { width: 18px; height: 18px; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+#hint { position: fixed; z-index: 8; left: 50%; bottom: 26px; width: max-content; margin: 0; padding: 9px 16px; border-radius: 99px; background: #1b2540e6; color: #fff; font-size: 13px; text-align: center; max-width: min(420px, 90vw); opacity: 0; translate: -50% 8px; pointer-events: none; transition: opacity 0.4s, translate 0.4s var(--settle); }
+#hint.shown { opacity: 1; translate: -50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #hint, #tools button { transition: none; }
+}

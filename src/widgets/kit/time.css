@@ -1,0 +1,40 @@
+/* Uses only the shared variables, so it works in any card, panel or page. */
+.time { display: grid; gap: 10px; min-width: 0; color: var(--text-1); font: 500 14px/1.36 var(--text); }
+.time button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.time :focus-visible { outline: 2px solid var(--text-1); outline-offset: 2px; }
+.time-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.time-stepper { display: flex; align-items: center; border-radius: 99px; background: var(--fill); }
+.time .time-step { width: 34px; height: 36px; border-radius: 99px; color: var(--text-2); font-size: 17px; line-height: 1; text-align: center; transition: color 0.2s; }
+.time .time-step:hover { color: var(--text-1); }
+.time-value { min-width: 46px; text-align: center; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time-until { display: flex; align-items: center; gap: 10px; color: var(--text-1); }
+.time-to { color: var(--text-2); }
+.time-total { margin-left: auto; color: var(--text-2); font-size: 12.5px; }
+
+/* The padding keeps the knobs inside at both ends, and gives a finger some height. */
+.time-track { padding: 4px 11px 20px; cursor: pointer; touch-action: none; }
+.time-lane { position: relative; height: 40px; }
+.time-lane::before { content: ''; position: absolute; inset: 0 -11px; border-radius: 13px; background: var(--fill); }
+.time-marks { position: absolute; inset: 0; pointer-events: none; }
+.time-mark { position: absolute; top: 50%; width: 1px; height: 6px; margin-top: -3px; background: var(--text-3); opacity: 0.55; }
+.time-main { height: 14px; margin-top: -7px; opacity: 1; }
+.time-main > span { position: absolute; top: 31px; left: 0; translate: -50%; color: var(--text-2); font-size: 11.5px; line-height: 14px; white-space: nowrap; }
+.time-block { position: absolute; inset: 3px auto 3px 0; min-width: 4px; background: var(--accent); cursor: grab; }
+.time-held, .time-held .time-block { cursor: grabbing; }
+/* Easy to take hold of: the knobs reach out to both sides of the block. */
+.time-knob:not(.time-block) { position: absolute; top: 0; bottom: 0; width: 22px; border-radius: 11px; cursor: ew-resize; }
+.time-knob:not(.time-block)::after { content: ''; position: absolute; inset: 3px auto 3px 7px; width: 8px; border-radius: 8px; background: var(--accent); }
+.time-knob.time-start::after { left: 12px; width: 7px; border-radius: 7px 0 0 7px; }
+.time-knob.time-end::after { left: 3px; width: 7px; border-radius: 0 7px 7px 0; }
+.time-start { margin-left: -18px; }
+.time-end { margin-left: -4px; }
+.time-start::before, .time-end::before { content: ''; position: absolute; z-index: 1; top: 13px; bottom: 13px; width: 2px; border-radius: 2px; background: var(--on-accent); opacity: 0.45; pointer-events: none; }
+.time-start::before { left: 15px; }
+.time-end::before { left: 5px; }
+.time-single { margin-left: -11px; }
+
+.time-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.time .time-chip { height: 32px; padding: 0 13px; border-radius: 99px; background: var(--fill); color: var(--text-1); font-size: 13px; transition: background-color 0.2s, color 0.2s; }
+.time .time-chip:hover { background: var(--fill-strong); }
+.time .time-chip[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) { .time * { transition: none; } }

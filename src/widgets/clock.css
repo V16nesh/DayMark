@@ -1,0 +1,33 @@
+/*
+ * Lies directly on the sky, at the right edge. The root is a size container, so
+ * every size follows the widget. A soft shadow in the blue of the evening keeps
+ * the white readable where the sky is bright.
+ */
+.clock-box { box-sizing: border-box; height: 100%; padding: 0 10px 0 6px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 3cqh; color: var(--text-1); font: 500 13px/1.4 var(--text); text-shadow: 0 0 3px #14284699, 0 0 9px #142846cc, 0 0 18px #142846c4; }
+:where(.clock-box) :where(p) { margin: 0; }
+.clock-box [hidden] { display: none; }
+.clock-box :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.clock-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.clock-time { position: relative; font: 400 min(59cqh, 21cqw)/1 var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.035em; white-space: nowrap; }
+.clock-digits, .clock-digit, .clock-colon { display: inline-block; }
+/* A colon sits on the baseline; between figures it belongs in the middle. */
+.clock-colon { translate: 0 -0.07em; }
+.clock-half:empty { display: none; }
+.clock-half { margin-left: 0.3em; font-size: 0.3em; font-weight: 500; letter-spacing: 0; }
+
+.clock-weather { max-width: 100%; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.clock-weather > * { flex: none; }
+.clock-art svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #142846a6); }
+.clock-temperature { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.clock-range { font-variant-numeric: tabular-nums; }
+/* The padding is room for the shadow, which would be cut off at the edge otherwise. */
+.clock-weather > .clock-place { flex: 0 1 auto; min-width: 0; margin: -16px; padding: 16px; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.clock-credit { font-size: 11px; color: inherit; text-decoration-color: #ffffff80; text-underline-offset: 2px; }
+.clock-choose { margin: 0; padding: 2px 0; border: 0; background: none; font: inherit; color: inherit; text-shadow: inherit; text-decoration: underline; text-decoration-color: #ffffff80; text-underline-offset: 3px; cursor: pointer; }
+:is(.clock-credit, .clock-choose):hover { text-decoration-color: currentColor; }
+.clock-note { text-align: right; }
+
+/* Less room: the drawing already says what the sky does. */
+@container (max-width: 389px) { .clock-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@container (max-width: 279px) { .clock-range { display: none; } .clock-box { font-size: 12px; } .clock-weather { gap: 5px; } }

@@ -1,0 +1,99 @@
+.kit.habitpage { --u: 1px; position: static; display: block; padding: 0; max-width: 1560px; margin: 0 auto; }
+.habitpage-count { font-size: 14px; margin-right: 8px; }
+.habitpage-grid { display: grid; gap: 14px; align-items: start; }
+.habitpage-card { min-width: 0; padding: 20px 22px; }
+.habitpage-empty { padding: 28px 26px; }
+.habitpage-empty p + p { margin-top: 4px; color: var(--text-2); }
+@container (min-width: 1100px) {
+  /* The ideas fill the space under the months, beside a long week. */
+  .habitpage-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .habitpage-week { grid-row: 1 / span 2; }
+  .habitpage-empty, .habitpage-empty:not([hidden]) ~ .habitpage-ideas { grid-column: 1 / -1; }
+}
+
+/* One line for each habit: what it is, seven days, and how long it has been going. */
+.habitpage-row { display: grid; grid-template-columns: minmax(150px, 1fr) repeat(7, 40px) 72px; align-items: center; column-gap: 4px; }
+.habitpage-names { margin: 8px 0 4px; }
+.habitpage-names > span { display: grid; justify-items: center; color: var(--text-2); font-size: 11.5px; line-height: 1.35; }
+.habitpage-names b { display: grid; place-items: center; min-width: 26px; height: 22px; border-radius: 99px; color: var(--text-1); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.habitpage-today b { background: var(--accent); color: var(--on-accent); }
+.habitpage-back svg { transform: scaleX(-1); }
+.kit-quiet:disabled { opacity: 0.35; cursor: default; }
+.habitpage-list > li { min-height: 54px; border-top: 1px solid var(--line); }
+.habitpage-name { display: flex; align-items: center; gap: 11px; min-width: 0; margin: 4px 6px 4px -8px; padding: 4px 8px; border-radius: 13px; transition: background-color 0.2s; }
+.kit .habitpage-name:focus-visible { border-radius: 13px; }
+.habitpage-name:hover, .habitpage-name[aria-pressed='true'] { background: var(--fill); }
+.habitpage-art { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--fill); }
+.habitpage-art svg { width: 19px; height: 19px; stroke-width: 1.6; }
+.habitpage-words { min-width: 0; }
+.habitpage-words b, .habitpage-words small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.habitpage-words b { font-weight: 500; font-size: 14.5px; line-height: 1.25; }
+.habitpage-words small { color: var(--text-2); font-size: 12px; }
+.habitpage-tick { position: relative; display: grid; place-items: center; width: 40px; height: 42px; }
+.habitpage-tick::before { content: ''; grid-area: 1 / 1; width: 27px; height: 27px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-3); transition: background-color 0.2s, box-shadow 0.2s; }
+.habitpage-tick:hover:enabled::before { box-shadow: inset 0 0 0 1.5px var(--text-1); }
+.kit .habitpage-tick:focus-visible { border-radius: 12px; outline-offset: -2px; }
+.habitpage-tick .kit-icon { grid-area: 1 / 1; z-index: 1; width: 17px; height: 17px; stroke: var(--on-accent); stroke-width: 2.6; opacity: 0; }
+.habitpage-tick[aria-checked='true']::before { background: var(--accent); box-shadow: none; }
+.habitpage-tick[aria-checked='true'] .kit-icon { opacity: 1; }
+/* A day off is only a dot, and can still be ticked. */
+.habitpage-off:not([aria-checked='true'])::before { width: 7px; height: 7px; background: var(--text-3); box-shadow: none; }
+.habitpage-tick:disabled { cursor: default; opacity: 0.35; }
+.habitpage-streak { justify-self: end; color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.habitpage-about { display: flex; align-items: center; gap: 12px; }
+.habitpage-title { flex: 1; min-width: 0; }
+.habitpage-title .kit-headline { font-size: 22px; overflow-wrap: anywhere; }
+.habitpage-numbers { display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 18px 0 20px; }
+.habitpage-numbers > div { display: flex; flex-direction: column-reverse; }
+.habitpage-numbers dt { color: var(--text-2); font-size: 12.5px; }
+.habitpage-numbers dd { margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.habitpage-numbers dd small { margin-left: 3px; font-size: 14px; letter-spacing: 0; color: var(--text-2); }
+.habitpage-heat { --cells: 26; }
+.habitpage-months, .habitpage-map { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: clamp(2px, 0.35cqw, 4px); }
+.habitpage-months { height: 18px; color: var(--text-2); font-size: 11.5px; }
+.habitpage-months span { grid-row: 1; width: 0; white-space: nowrap; }
+.habitpage-map { grid-template-rows: repeat(7, auto); grid-auto-flow: column; }
+.habitpage-map i { aspect-ratio: 1; border-radius: 28%; background: #fff; }
+.habitpage-map .habitpage-ahead { visibility: hidden; }
+.habitpage-map .habitpage-now { outline: 1.5px solid #fff; outline-offset: 1.5px; }
+
+.habitpage-ideas .kit-chips { margin-top: 12px; gap: 8px; }
+.habitpage-idea { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px 0 11px; }
+.habitpage-idea svg { width: 18px; height: 18px; stroke-width: 1.6; }
+
+/* Narrow: the name gets a line of its own above the days. */
+@container (max-width: 640px) {
+  .habitpage-card { padding: 16px; }
+  .habitpage-row { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 0; }
+  .habitpage-tick { width: 100%; }
+  .habitpage-names > span:is(:first-child, :last-child) { display: none; }
+  .habitpage-list > li { position: relative; padding: 6px 0 4px; }
+  .habitpage-name { grid-column: 1 / -1; padding-right: 84px; margin-right: 0; }
+  .habitpage-streak { position: absolute; top: 19px; right: 0; }
+  .habitpage-numbers { gap: 10px 24px; }
+  .habitpage-numbers dd { font-size: 27px; }
+}
+
+/* The window for one habit. */
+.habitedit-window { position: fixed; inset: 0; z-index: 6; margin: auto; width: min(460px, calc(100vw - 28px)); height: fit-content; max-height: calc(100vh - 28px); border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(160deg, #ffffff1f, #ffffff0a 45%), #142652a6; backdrop-filter: blur(34px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px 0 #ffffff4d, 0 24px 60px #0a113066; }
+.kit.habitedit { --u: 1px; position: static; max-height: calc(100vh - 28px); padding: 20px 22px 18px; }
+.habitedit-head { flex: none; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+.habitedit-head:has(input:focus) { border-color: var(--text-2); }
+.habitedit .habitedit-name { flex: 1; height: 46px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.habitedit .habitedit-name:focus-visible { outline: none; }
+.habitedit-body { flex: 0 1 auto; display: grid; gap: 12px; margin: 0 -6px; padding: 18px 6px 14px; }
+.habitedit-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin-bottom: 6px; }
+.habitedit-icon { display: grid; place-items: center; height: 44px; border-radius: 13px; background: var(--fill); transition: background-color 0.2s, color 0.2s; }
+.kit .habitedit-icon:focus-visible { border-radius: 13px; }
+.habitedit-icon:hover { background: var(--fill-strong); }
+.habitedit-icon[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.habitedit-icon svg { width: 22px; height: 22px; stroke-width: 1.6; }
+.kit .habitedit-day { flex: 1; min-width: 46px; padding: 0; text-align: center; }
+.habitedit > .kit-note:not(:empty) { padding: 0 0 8px; }
+.habitedit-foot { flex: none; display: flex; align-items: center; justify-content: flex-end; }
+.habitedit-foot .kit-primary { min-width: 104px; height: 40px; text-align: center; font-size: 15px; }
+.habitedit-remove { margin-right: auto; font-size: 14px; }
+.habitedit-ask { flex: none; display: grid; gap: 10px; }

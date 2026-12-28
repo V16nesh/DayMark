@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+test-output/
+*.log
+
+# Reference videos and screen recordings
+/*.mp4
+
+# The app's own Google sign-in client
+/google-client*.json
+/client_secret*.json

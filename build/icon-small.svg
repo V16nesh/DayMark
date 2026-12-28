@@ -1,0 +1,7 @@
+<!-- For 16 to 32 px, and the tray: fewer and larger shapes. White on a full tile, so it shows on light and dark panels. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs><linearGradient id="sky" x1="0.15" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#5aa3ea"/><stop offset="1" stop-color="#7450c8"/></linearGradient></defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#sky)"/>
+  <path d="M9 18a7 7 0 0 1 14 0z" fill="#fff"/>
+  <path d="M6 18h20M11 23h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>

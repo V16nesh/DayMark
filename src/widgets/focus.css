@@ -1,0 +1,62 @@
+/* The root is a size container, so every size here follows the widget and not the window. */
+.focus-box { --pad: var(--gap, 18px); --ring: min(100cqh - 2 * var(--pad), 100cqw - 2 * var(--pad) - 116px); box-sizing: border-box; height: 100%; padding: var(--pad); display: grid; grid-template: 'title ring' auto 'today ring' auto 'side ring' minmax(0, 1fr) / minmax(0, 1fr) var(--ring); align-items: center; gap: 0 12px; color: var(--text-1); font: 500 13px/1.3 var(--text); }
+:where(.focus-box) :where(p, h2, ol) { margin: 0; padding: 0; list-style: none; }
+:where(.focus-box) :where(button) { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-app-region: no-drag; }
+.focus-box [hidden] { display: none; }
+.focus-box :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.focus-title { grid-area: title; font: 600 16px/1.25 var(--text); }
+.focus-today { grid-area: today; align-self: start; padding-top: 2px; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---- the ring */
+.focus-ring { grid-area: ring; position: relative; width: var(--ring); height: var(--ring); container-type: size; }
+.focus-ring svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 2; }
+.focus-track { stroke: var(--line); }
+.focus-arc { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
+/* These follow the ring, which stays thin when it is large. */
+@container (min-width: 200px) { .focus-track { stroke-width: 1.1; } .focus-arc { stroke-width: 1.5; } }
+/* Only on the way back to the start. While it runs, each second is one small step. */
+[data-focus='ready'] .focus-arc { transition: stroke-dasharray 0.9s var(--settle); }
+.focus-face { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+.focus-time { font: 400 25cqw/1 var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; white-space: nowrap; }
+.focus-state { margin-top: 2.5cqw; font-size: max(11px, 7cqw); color: var(--text-2); }
+
+/* ---- beside it */
+.focus-side { grid-area: side; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.focus-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.focus-main { order: -1; grid-column: 1 / -1; height: 34px; padding: 0 15px; border-radius: 17px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-shadow: none; white-space: nowrap; transition: opacity 0.2s, transform 0.12s; }
+.focus-main:hover { opacity: 0.88; }
+.focus-main:active { transform: scale(0.97); }
+.focus-reset { grid-column: 1 / -1; height: 30px; padding: 0 10px; border-radius: 15px; }
+.focus-quick { height: 30px; border-radius: 15px; font-size: 19px; line-height: 1; }
+:is(.focus-reset, .focus-quick) { color: var(--text-2); transition: color 0.2s, background-color 0.2s; }
+:is(.focus-reset, .focus-quick):hover { color: var(--text-1); background: var(--fill); }
+.focus-quick[aria-disabled='true'] { opacity: 0.4; background: none; cursor: default; }
+
+.focus-week { display: none; width: 100%; max-width: 240px; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.focus-week li { position: relative; display: grid; gap: 6px; justify-items: center; }
+.focus-slot { width: 4px; height: clamp(28px, 11cqh, 52px); border-radius: 2px; background: var(--line); overflow: hidden; }
+.focus-bar { display: block; height: 100%; border-radius: 2px; background: var(--text-2); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.7s var(--settle); }
+.focus-letter { font-size: 11px; line-height: 1; color: var(--text-2); }
+.focus-now .focus-bar { background: var(--accent); }
+.focus-now .focus-letter { color: var(--text-1); }
+.focus-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (min-width: 480px) and (min-height: 285px) { .focus-week { display: grid; } }
+
+/* ---- upright: the ring on top, the button below it */
+@container (max-aspect-ratio: 5/4) and (min-height: 226px) {
+  .focus-box { --ring: min(100cqw - 2 * var(--pad), 100cqh - 2 * var(--pad) - 82px); grid-template: 'title today' auto 'ring ring' minmax(0, 1fr) 'side side' auto / 1fr auto; justify-items: center; gap: 12px; }
+  .focus-title { justify-self: start; }
+  .focus-title, .focus-today { align-self: baseline; }
+  .focus-today { padding: 0; }
+  .focus-side { align-items: center; width: 100%; }
+  .focus-buttons { display: flex; }
+  .focus-main { order: 0; }
+  .focus-quick { width: 34px; height: 34px; border-radius: 17px; }
+  .focus-reset { height: 34px; border-radius: 17px; }
+}
+@container (max-aspect-ratio: 5/4) and (min-height: 470px) {
+  .focus-box { --ring: min(100cqw - 2 * var(--pad), 100cqh - 2 * var(--pad) - 160px); }
+  .focus-week { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) { .focus-box, .focus-box * { transition: none !important; } }

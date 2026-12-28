@@ -1,0 +1,81 @@
+/* Shared by the Fitness and the Health page. */
+.log { --u: 1px; --small: 13px; font: 500 14.5px/1.4 var(--text); display: grid; gap: var(--between, 14px); max-width: 1560px; margin: 0 auto; }
+.log :where(h2, h3, p, ul) { margin: 0; padding: 0; list-style: none; font-weight: inherit; font-size: inherit; }
+.log :where(button) { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.log :where(input) { min-width: 0; height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: 13px; background: var(--fill); font: inherit; color: inherit; transition: border-color 0.2s; }
+.log :where(input):hover { border-color: var(--line); }
+.log ::placeholder { color: var(--text-2); opacity: 1; }
+.log-card { min-width: 0; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 16px; }
+.log-head { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.log-head h2 { flex: 1; font: 600 16px/1.2 var(--text); }
+.log-aside, .log-fine { color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.log-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.log-label { color: var(--text-2); font-size: 13px; }
+.log-big { font: 500 34px/1.1 var(--text); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.log-big small { font-size: 15px; letter-spacing: 0; color: var(--text-2); }
+
+.log-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.log-chip { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; height: 38px; padding: 0 14px !important; border-radius: 13px; background: var(--fill) !important; font-variant-numeric: tabular-nums; transition: background-color 0.2s, color 0.2s; }
+.log-chip:hover { background: var(--fill-strong) !important; }
+.log-chip[aria-pressed='true'] { background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 600; }
+
+.log .log-tiles { display: grid; grid-template-columns: repeat(8, 1fr); }
+.log .log-tiles .log-chip { flex-direction: column; height: 74px; min-width: 0; padding: 0 4px !important; border-radius: 17px; font-size: 13px; }
+.log-tiles .kit-icon { width: 25px; height: 25px; stroke-width: 1.5; }
+@container (max-width: 640px) { .log .log-tiles { grid-template-columns: repeat(4, 1fr); } }
+/* A small form inside a card. */
+.log-form { display: grid; gap: 14px; padding: 16px; border-radius: 18px; background: var(--fill); }
+.log-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.log [hidden] { display: none !important; }
+
+.log-stepper { display: flex; align-items: center; gap: 4px; }
+.log-round { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--fill) !important; transition: background-color 0.2s, opacity 0.2s; }
+.log-round:hover { background: var(--fill-strong) !important; }
+.log-round[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+.log-value { min-width: 74px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.log-action { height: 42px; padding: 0 20px !important; border-radius: 99px; background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 600 !important; transition: opacity 0.2s, transform 0.12s; }
+.log-action:hover { opacity: 0.88; }
+.log-action:active { transform: scale(0.97); }
+.log-second { height: 38px; padding: 0 16px !important; border-radius: 99px; background: var(--fill) !important; transition: background-color 0.2s; }
+.log-second:hover { background: var(--fill-strong) !important; }
+
+.log-bars { display: flex; gap: 6px; height: 150px; }
+.log-column { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; text-align: center; }
+.log-shaft { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; padding-top: 20px; }
+.log-shaft i { flex: none; width: min(100%, 26px); height: 3px; border-radius: 5px 5px 2px 2px; background: #ffffffa8; transition: height 0.5s var(--settle), background-color 0.2s; }
+.log-column.none i { border-radius: 2px; background: var(--fill-strong); }
+.log-column.now:not(.none) i, .log-column:hover:not(.none) i { background: #fff; }
+.log-column.later { opacity: 0.78; }
+.log-bar-text { margin-top: -20px; font-size: 12.5px; line-height: 15px; font-variant-numeric: tabular-nums; }
+.log-bar-label { min-height: 16px; color: var(--text-2); font-size: 12.5px; line-height: 16px; white-space: nowrap; }
+.log-column.now .log-bar-label { color: var(--text-1); font-weight: 600; }
+
+/* Lists of entries, and what they add up to. */
+.log-list { display: grid; }
+.log-row { display: flex; align-items: center; gap: 13px; padding: 9px 0; border-top: 1px solid var(--line); }
+.log-row:first-child { border-top: 0; padding-top: 0; }
+.log-row-art { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--fill); }
+.log-row-art .kit-icon { width: 21px; height: 21px; stroke-width: 1.5; }
+.log-row-words { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.log-row-words span { overflow-wrap: anywhere; }
+.log-row-title { font-weight: 600; font-variant-numeric: tabular-nums; }
+.log-row .kit-quiet { min-width: 34px; height: 34px; }
+.log-list-card > .log-second { align-self: center; }
+
+.log-sums { display: grid; gap: 11px; }
+.log-sums li:not(.log-aside) { display: grid; grid-template-columns: 20px 66px 1fr minmax(64px, auto); align-items: center; gap: 10px; }
+.log-sums .kit-icon { width: 20px; height: 20px; }
+.log-track { display: block; }
+.log-track i { display: block; height: 10px; min-width: 6px; border-radius: 2px 5px 5px 2px; background: #ffffffa8; }
+.log-sum { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.log-sum small { color: var(--text-2); font-size: 13px; }
+.log-plot { position: relative; padding-right: 34px; }
+.log-plot .log-shaft { padding-top: 0; }
+.log-plot .log-bar-text { display: none; }
+/* The labels under the bars are 16px high with a gap of 7px. */
+.log-goal-line { position: absolute; left: 0; right: 0; bottom: calc(23px + (100% - 23px) * var(--at, 0)); border-top: 1px dashed #ffffff80; pointer-events: none; }
+.log-goal-line span { position: absolute; right: 0; bottom: 3px; color: var(--text-2); font: 500 12.5px/1 var(--text); font-style: normal; }
+
+@media (prefers-reduced-motion: reduce) { .log * { transition: none !important; } }
+@media (max-width: 759px) { .log-card { padding: 16px 16px 18px; } }

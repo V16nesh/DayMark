@@ -1,0 +1,63 @@
+# Builds the installers from out/, so run "npm run build" first:
+#   npx electron-builder --linux --publish never
+#   npx electron-builder --win --publish never
+#
+# Keep the id: changing it later makes Windows treat the app as a different one.
+appId: app.daymark.desktop
+productName: Daymark
+copyright: Copyright (c) 2026 Daymark contributors
+
+directories:
+  buildResources: build
+  output: dist
+
+# Vite has already bundled ical.js into out/, so no node_modules.
+files:
+  - out/**/*
+  - build/tray*.png
+  - build/icon.png
+  - build/icon.ico
+  - package.json
+  - '!node_modules/**/*'
+
+extraResources:
+  - { from: LICENSE, to: licences/LICENSE.txt }
+  - { from: THIRD_PARTY.md, to: licences/THIRD_PARTY.md }
+  - { from: node_modules/ical.js/LICENSE, to: licences/ical.js-MPL-2.0.txt }
+  - { from: src/fonts/InstrumentSans-OFL.txt, to: licences/InstrumentSans-OFL.txt }
+
+# The app is in English, so Chromium's other translations can stay out.
+electronLanguages: [en-US]
+
+linux:
+  # The .deb is for systems that block user namespaces, such as recent Ubuntu: installing it
+  # adds an AppArmor profile that allows the sandbox. An AppImage cannot do that.
+  target: [{ target: AppImage, arch: [x64] }, { target: deb, arch: [x64] }]
+  executableName: daymark
+  category: Office
+  synopsis: A calm calendar for your desktop
+  syncDesktopName: true
+  # Empty on purpose: the default is --no-sandbox, which would switch off Chromium's sandbox.
+  executableArgs: []
+  artifactName: Daymark-${version}-linux-${arch}.${ext}
+
+# A .deb must name a homepage and a maintainer with an address, and both are public.
+# The maintainer is a PLACEHOLDER: fill in a real one before the first release.
+extraMetadata:
+  homepage: https://github.com/V16nesh/DayMark
+deb:
+  maintainer: Daymark contributors <maintainer@example.invalid>
+
+# Not signed, so Windows shows a SmartScreen warning on the first start.
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  artifactName: Daymark-${version}-windows-${arch}-setup.${ext}
+
+# For one user, without asking for administrator rights.
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+
+# Nothing is uploaded anywhere by this configuration.
+publish: null

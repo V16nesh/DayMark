@@ -1,0 +1,204 @@
+# Daymark
+
+**A calm glass calendar for your desktop.** Your day runs across a living sky, from
+morning on the left to night on the right, with your events hanging over a temple by
+the river.
+
+![The Today page of Daymark at sunset](docs/pictures/today.jpg)
+
+Free, open source, and your data stays on your computer.
+
+[Install](#install) · [Connect Google Calendar](#connect-google-calendar) ·
+[Keep a copy in Google Drive](#keep-a-copy-in-google-drive) · [Your data](#your-data) ·
+[Help](#something-doesnt-work)
+
+> **Early version.** It is built and used on Linux. It is meant to run on Windows too, but
+> nobody has tried that yet. There is no download so far: you start it from the source
+> code, which takes four commands.
+
+## Install
+
+You need two free programs first:
+
+- [Git](https://git-scm.com/downloads)
+- [Node.js](https://nodejs.org/) 22.12 or newer (npm comes with it)
+
+Then open a terminal and enter these four lines, one after the other:
+
+```sh
+git clone https://github.com/V16nesh/daymark.git
+cd daymark
+npm ci
+npm run dev
+```
+
+`npm ci` downloads what Daymark needs, about 500 MB. After the last line the window opens.
+That's it.
+
+**Next time**, open a terminal in the `daymark` folder and enter `npm run dev`.
+
+**To update:**
+
+```sh
+git pull
+npm ci
+```
+
+<details>
+<summary><b>Would you rather have a normal app you can click on?</b></summary>
+
+Build one yourself, on the system it is for:
+
+```sh
+npm run build
+npx electron-builder --linux --publish never   # on Linux
+npx electron-builder --win --publish never     # on Windows
+```
+
+The result is in the `dist` folder:
+
+- **Linux, `.AppImage`:** one file. Make it executable and open it.
+- **Linux, `.deb`:** for Ubuntu, Debian and their relatives. It builds, but nobody has
+  installed it yet.
+- **Windows, `setup.exe`:** not tried yet. It isn't signed, so Windows may show a warning.
+
+</details>
+
+## Connect Google Calendar
+
+This shows your Google events next to your own. Daymark can only read them, never change them.
+
+**1. Copy the address of your calendar**
+
+1. Open [Google Calendar](https://calendar.google.com/calendar/r/settings) in a browser on your
+   computer. The link goes straight to its settings.
+2. On the left, under **Settings for my calendars**, click your calendar.
+3. Scroll to **Integrate calendar**.
+4. Copy the **Secret address in iCal format**. It ends in `.ics`.
+
+**2. Paste it into Daymark**
+
+1. Open the settings: the button with the three sliders, at the end of the navigation bar.
+2. Scroll down to **Google Calendar**.
+3. Paste the address and click **Connect**.
+
+Your events appear at once. While Daymark is open, it looks for changes every ten minutes.
+You can connect up to six calendars.
+
+> **Treat this address like a password.** Anyone who has it can read your calendar, so never
+> share it or show it in a video. If it gets out, use **Reset** next to it in Google Calendar.
+
+## Keep a copy in Google Drive
+
+This is optional. It keeps a copy of your Daymark data in your own Google Drive and brings it
+to your other computers.
+
+It needs a one-time setup, because Google wants every app to be registered. That is free:
+
+1. Make your own `google-client.json`. The guide leads you through it:
+   **[docs/google-sign-in.md](docs/google-sign-in.md)**
+2. Put the file into the `daymark` folder, next to `package.json`.
+3. Close Daymark and start it again with `npm run dev`.
+4. Open the settings and click **Sign in with Google**. Finish in your browser.
+
+Do the same on your other computer, with the same file.
+
+> **This part is new.** It has been tested with a stand-in for Google, not with the real one
+> yet. If a step in the guide is wrong, please
+> [open an issue](https://github.com/V16nesh/DayMark/issues).
+
+- **Add a password if you want privacy.** Without one, Google could technically read the copy,
+  including the Health and Money pages. With one, it is encrypted before it leaves your computer.
+- **A forgotten password can't be reset.** What is on your computer is not lost, though: you can
+  delete the copy and start a new one.
+- Never publish your `google-client.json`. Git already leaves it out.
+
+## Add your town and birthday
+
+In the settings, enter your town under **Weather**. The sky then follows your sunrise, sunset and
+weather. With your birthday filled in, Daymark greets you on the day.
+
+## What you can do with it
+
+| | |
+|---|---|
+| ![Calendar](docs/pictures/calendar.jpg) | **Calendar.** Drag over empty hours to make an event, drag it to move it, pull its lower edge to make it longer. |
+| ![Lamps on the river in the evening](docs/pictures/evening.jpg) | **Today.** Drag the time on the river to look ahead. Every finished habit lights an oil lamp on the water. |
+| ![Habits](docs/pictures/habits.jpg) | **Habits.** Streaks, weeks and months at a glance. |
+| ![Money](docs/pictures/money.jpg) | **Money.** Balance, spending, budget, regular payments and savings goals. You enter it yourself; there is no connection to a bank. |
+
+There are also pages for **Fitness** and **Health**, a to-do list and a focus timer.
+
+| Key | What it does |
+|---|---|
+| `1` to `6` | Today, Calendar, Habits, Fitness, Health, Money |
+| `N` | New event |
+| `M` | Sound off and on |
+| `Esc` | Closes what is open, then goes back to Today |
+
+Reminders only come while Daymark is open. Please don't rely on it for medicines you must not
+miss. The Health page is a personal log, not medical advice.
+
+## Your data
+
+Everything you enter stays on your computer, unless you sign in with Google. Daymark has no server
+of its own and no tracking.
+
+- **Where it is:** `~/.config/Daymark` on Linux, `%APPDATA%\Daymark` on Windows. Copy that folder
+  to make a backup.
+- **It is not encrypted there.** That includes Health and Money. The calendar address and the
+  Google sign-in are encrypted if your system offers a key storage that Daymark can use; if not,
+  the settings say so.
+
+Daymark contacts others only for what you set up:
+
+| Service | When | What it gets |
+|---|---|---|
+| Google Calendar | After you connect a calendar | A request for that calendar |
+| Google Drive | After you sign in with Google | A copy of your data, in a hidden folder that belongs to Daymark. Daymark can't see your other files |
+| [Open-Meteo](https://open-meteo.com/) | When you search for a town, then for its weather | The name you searched for, then a position rounded to about 1 km |
+
+Connected calendars, sound and "Start with the computer" are not part of the copy in Google Drive.
+Set them up on each computer.
+
+## Something doesn't work?
+
+- **"Electron uninstall" after `npm run dev`:** Electron's download is missing. Enter
+  `npx install-electron`, then `npm run dev` again.
+- **`npm ci` stops with an error:** check your Node.js version with `node --version`. It has to be
+  22.12 or newer.
+- **Ubuntu: it closes at once and mentions a sandbox.** Recent Ubuntu versions block a feature that
+  Daymark's protection needs. Build the `.deb` as described under [Install](#install) and install
+  that; it brings a permission for Daymark only.
+- **"This version has no Google sign-in":** the `google-client.json` is missing or is in another
+  folder. Google Calendar works without it.
+- **Google no longer accepts the calendar address:** copy the secret address again and connect
+  it once more.
+
+Anything else? [Open an issue](https://github.com/V16nesh/DayMark/issues) and say which system you
+use. Please don't paste your calendar address or your `google-client.json` there.
+
+## Work on it
+
+```sh
+npm run typecheck
+npm test
+```
+
+Many tests use the real widgets in Google Chrome and are skipped without it. Set `CHROME_PATH` if
+yours is in an unusual place.
+
+| Folder | What is in it |
+|---|---|
+| `src/core` | Dates, saved data, habits, to-dos and calendar reading, with no user interface |
+| `src/sky` | The background and the maths of sun, moon and light |
+| `src/widgets` | The dashboard and the window for events |
+| `src/pages` | Calendar, Habits, Fitness, Health and Money |
+| `src/sound` | All sounds, made in code |
+| `electron` | The desktop side: window, tray, storage and network |
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Fonts, libraries and weather data come from others: see
+[THIRD_PARTY.md](THIRD_PARTY.md). Weather data by [Open-Meteo.com](https://open-meteo.com/),
+CC BY 4.0.

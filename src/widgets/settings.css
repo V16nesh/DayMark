@@ -1,0 +1,56 @@
+/* Its own glass panel over the dashboard. */
+.settings-kit { padding: 24px; }
+.settings-body { margin: 0 calc(-10 * var(--u)); padding-inline: calc(10 * var(--u)); }
+.settings-row { padding: calc(5 * var(--u)) 0; }
+.settings-label { flex: 1; }
+.settings-birthday select { padding: 0 calc(4 * var(--u)) 0 calc(9 * var(--u)); }
+.settings-switch { display: flex; align-items: center; width: 100%; height: calc(33 * var(--u)); }
+.settings-track { position: relative; width: calc(44 * var(--u)); height: calc(26 * var(--u)); border-radius: 99px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.settings-on { position: absolute; inset: 0; background: var(--accent); opacity: 0; transition: opacity 0.25s; }
+.settings-knob { position: absolute; left: calc(4 * var(--u)); top: calc(4 * var(--u)); width: calc(18 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%; background: var(--text-1); transition: transform 0.3s var(--settle), background 0.25s; }
+[aria-checked='true'] > .settings-track .settings-on { opacity: 1; }
+[aria-checked='true'] > .settings-track .settings-knob { transform: translateX(calc(18 * var(--u))); background: var(--on-accent); }
+.settings-group { margin-top: calc(10 * var(--u)); padding-top: calc(13 * var(--u)); border-top: 1px solid var(--line); }
+.settings-group > .kit-line { margin-bottom: calc(8 * var(--u)); }
+.settings-group h3 { margin-bottom: calc(6 * var(--u)); }
+.settings-group > .kit-line h3 { margin: 0; }
+.settings-units { display: flex; gap: calc(4 * var(--u)); }
+.settings-unit { min-width: calc(38 * var(--u)); height: calc(28 * var(--u)); border-radius: 999px; text-align: center; color: var(--text-2); transition: color 0.2s, background 0.2s; }
+.kit .settings-unit:focus-visible { border-radius: 999px; }
+.settings-unit:hover { color: var(--text-1); }
+.settings-unit[aria-checked='true'] { background: var(--accent); color: var(--on-accent); }
+.settings-group input { flex: 1; }
+.settings-group .kit-fine { margin-top: calc(6 * var(--u)); }
+.settings-item { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); padding: calc(3 * var(--u)) 0 calc(7 * var(--u)); }
+.settings-item-text { min-width: 0; display: grid; }
+.settings-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-item-state { font-size: var(--small); color: var(--text-2); overflow-wrap: anywhere; }
+.settings-item-state.kit-problem { color: var(--text-1); }
+.settings-place { width: 100%; padding: calc(6 * var(--u)) calc(10 * var(--u)); border-radius: calc(9 * var(--u)); overflow-wrap: anywhere; }
+.settings-places { margin: calc(6 * var(--u)) calc(-10 * var(--u)) 0; }
+.settings-place:hover { background: var(--fill); }
+.settings-body > .settings-group:first-child { margin-top: 0; padding: 0 0 calc(13 * var(--u)); border: 0; border-bottom: 1px solid var(--line); }
+.settings-body > .settings-group:first-child + * { margin-top: calc(8 * var(--u)); }
+.settings-group .settings-what { margin: 0 0 calc(8 * var(--u)); }
+
+/* The Google account. */
+.drive h3 { outline: none; }
+.drive-form { display: grid; gap: calc(8 * var(--u)); margin-top: calc(9 * var(--u)); }
+.drive-fields { display: grid; gap: calc(7 * var(--u)); }
+.drive-fields .kit-fine { margin: 0; }
+.drive-buttons, .drive-links { display: flex; flex-wrap: wrap; align-items: center; gap: calc(4 * var(--u)) calc(14 * var(--u)); }
+.drive-links { margin-top: calc(4 * var(--u)); }
+.drive-cancel { background: var(--fill-strong); color: var(--text-1); }
+.drive-syncing { opacity: 0.45; cursor: default; }
+.drive-asking { display: grid; gap: calc(9 * var(--u)); margin: calc(6 * var(--u)) 0; }
+.drive-erase { display: flex; gap: calc(9 * var(--u)); cursor: pointer; }
+.drive-erase small { display: block; font-size: var(--small); color: var(--text-2); }
+.kit .drive-check { flex: none; width: calc(17 * var(--u)); height: calc(17 * var(--u)); margin: calc(1.5 * var(--u)) 0 0; padding: 0; accent-color: #fff; }
+
+/* A narrow window. */
+@container (max-width: 310px) {
+  .settings-kit { padding: 6.5%; }
+  .settings-birthday .kit-line { gap: calc(5 * var(--u)); }
+  .settings-birthday select { padding: 0 calc(1 * var(--u)) 0 calc(6 * var(--u)); }
+  .settings-kit .kit-primary { padding: 0 calc(12 * var(--u)); }
+}

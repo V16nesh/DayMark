@@ -1,0 +1,67 @@
+.money { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+.money > .money-entry, .money > .money-now { height: 100%; }
+/* These stand in the page's own heading, outside of .log. */
+.money-head { --u: 1px; flex-wrap: wrap; font: 500 14.5px/1.4 var(--text); }
+.money-head button { padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.money-month .log-value { min-width: 118px; }
+.money-head select, .money .log-fields select { height: 38px; max-width: 180px; padding: 0 12px; border: 1px solid transparent; border-radius: 13px; background: var(--fill); color: inherit; font: inherit; text-overflow: ellipsis; cursor: pointer; }
+.money-head select { width: 170px; }
+.money .log-fields select { max-width: none; height: 40px; }
+:is(.money, .money-head) option { background: #2b3a5c; color: #fff; }
+
+/* The first thing to see: what is there. */
+.money > .money-balance-card { grid-column: 1 / -1; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.money-balance-card > div:first-child { display: grid; gap: 5px; }
+.money-balance-card h2 { font: 600 16px/1.2 var(--text); }
+.money .money-balance { font-size: 48px; }
+.money-balance-act input { width: 160px; }
+.money-balance-act .kit-note:empty { display: none; }
+
+.money-form { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.money-top { justify-content: space-between; }
+.money-amount { flex: 1 1 200px; display: flex; align-items: baseline; gap: 8px; min-width: 0; font: 500 44px/1.15 var(--text); letter-spacing: -0.035em; cursor: text; }
+.money-sign { color: var(--text-2); font-size: 28px; }
+.money .money-amount input { width: 100%; height: 58px; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; letter-spacing: inherit; font-variant-numeric: tabular-nums; }
+.money .money-amount input:focus-visible { outline: 0; border-color: #fff; box-shadow: 0 1px 0 #fff; }
+.money-form .log-value { min-width: 96px; }
+.money-form .log-line > input { flex: 1 1 180px; }
+.money-form .kit-note:empty { display: none; }
+.money-last { justify-content: flex-end; margin-top: auto; }
+.money-last .log-action { min-width: 150px; }
+
+.money-spent { font-size: 42px !important; }
+.money-track { display: flex; gap: 2px; height: 12px; border-radius: 6px; background: var(--fill-strong); overflow: hidden; }
+.money-track i { flex: none; border-radius: 0 4px 4px 0; background: #fff; transition: width 0.7s var(--settle); }
+/* Still to come: striped, so it does not depend on the shade alone. */
+.money-track i + i { background: repeating-linear-gradient(120deg, #ffffffb8 0 3px, transparent 3px 7px); }
+.money-left { font-size: 16px !important; font-variant-numeric: tabular-nums; }
+.money-facts { display: grid; gap: 7px; margin: 0; }
+.money-facts div { display: flex; justify-content: space-between; gap: 12px; }
+.money-facts dt { color: var(--text-2); } .money-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.money-budget { justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.money-budget input { width: 130px; }
+
+.money .money-sums li:not(.log-aside) { grid-template-columns: 20px 82px 1fr minmax(76px, auto); }
+.money-side { display: grid; gap: var(--between, 14px); }
+.money-months .log-plot { padding-right: 52px; }
+.money-row-sum { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.money .log-row.ahead :is(.log-row-title, .money-row-sum) { font-weight: 500; color: var(--text-2); }
+.money .log-row [hidden] { display: grid !important; visibility: hidden; }
+
+.money-regulars > div:empty, .money-goal-card > div:empty { display: none; }
+.money-goals { display: grid; gap: 20px; }
+.money-goals li { display: grid; gap: 10px; }
+.money-goal-head { display: flex; align-items: center; gap: 8px; }
+.money-goals input { flex: 1 1 110px; max-width: 170px; height: 38px; }
+.money-goals .kit-plain { padding: 4px 6px !important; }
+.money-goals .kit-note:empty { display: none; }
+.money > .log-fine { grid-column: 1 / -1; padding: 6px 4px; }
+
+@container (max-width: 1080px) { .money { grid-template-columns: minmax(0, 1fr); } }
+@container (min-width: 700px) and (max-width: 1080px) { .money-side { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+@container (max-width: 640px) {
+  .money-head h1 { flex: 1 0 100%; }
+  .money-month { flex: 1; }
+  .money-head select { width: 110px; }
+  .money-last .log-action { flex: 1; }
+}

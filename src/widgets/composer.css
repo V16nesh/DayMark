@@ -1,0 +1,35 @@
+.kit.composer { --u: 1px; position: static; max-height: calc(100vh - 28px); padding: 20px 22px 18px; }
+.composer-head { flex: none; display: flex; align-items: center; gap: 8px; }
+.composer .composer-title { flex: 1; height: 46px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 25px; font-weight: 500; letter-spacing: -0.02em; }
+.composer .composer-title:focus-visible { outline: none; }
+.composer-head { border-bottom: 1px solid var(--line); transition: border-color 0.2s; }
+.composer-head:has(.composer-title:focus) { border-color: var(--text-2); }
+.composer-body { flex: 0 1 auto; display: grid; gap: 14px; margin: 0 -6px; padding: 16px 6px; }
+.composer-body > * { min-width: 0; }
+
+.composer-length { display: flex; align-items: center; margin-left: auto; border-radius: 99px; background: var(--fill); font-size: 13.5px; }
+.composer-length button { width: 34px; height: 34px; text-align: center; font-size: 17px; line-height: 1; color: var(--text-2); }
+.composer-length button:hover { color: var(--text-1); }
+
+.composer-more { padding-top: 14px; border-top: 1px solid var(--line); }
+.composer-colors { display: flex; margin: 0 6px 0 -5px; }
+.composer-color { position: relative; width: 28px; height: 34px; }
+.composer-color::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--dot); }
+.composer-color[aria-checked='true']::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-1); }
+.composer-part { display: grid; gap: 10px; }
+.composer-part input { width: 100%; }
+.composer textarea { width: 100%; margin: 0; padding: 9px 12px; border: 1px solid transparent; border-radius: 11px; background: var(--fill); color: inherit; font: inherit; resize: none; user-select: text; scrollbar-width: none; }
+.composer textarea:focus-visible { outline-width: 1.5px; outline-offset: -1px; border-radius: 11px; }
+
+.composer-google { display: flex; align-items: flex-start; gap: 10px; width: fit-content; }
+.composer-google small { display: block; color: var(--text-2); font-size: 12.5px; }
+.composer-box { flex: none; display: grid; place-items: center; width: 19px; height: 19px; margin-top: 1px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--text-2); }
+.composer-box .kit-icon { width: 14px; height: 14px; stroke: var(--on-accent); stroke-width: 2.8; opacity: 0; }
+.composer-google[aria-checked='true'] .composer-box { background: var(--accent); box-shadow: none; }
+.composer-google[aria-checked='true'] .kit-icon { opacity: 1; }
+
+.composer > .kit-note:not(:empty) { padding: 0 0 8px; }
+.composer-foot { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.composer-foot .kit-primary { min-width: 104px; height: 40px; text-align: center; font-size: 15px; }
+.composer-delete { margin-right: auto; font-size: 14px; }
+.composer-ask { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; min-height: 44px; padding-top: 4px; }
