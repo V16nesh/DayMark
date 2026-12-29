@@ -1,7 +1,7 @@
 {
   "name": "daymark",
   "version": "0.1.2",
-  "description": "A calm glass calendar for your desktop, for Linux and Windows",
+  "description": "A calm glass calendar for your desktop, for Linux, Windows and Mac",
   "license": "MIT",
   "private": true,
   "type": "module",

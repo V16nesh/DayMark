@@ -4,7 +4,8 @@ import { chromium, type Page } from 'playwright-core'
 import { createServer } from 'vite'
 
 const CHROME = process.env.CHROME_PATH
-  ?? (process.platform === 'win32' ? `${process.env.PROGRAMFILES}\\Google\\Chrome\\Application\\chrome.exe` : '/usr/bin/google-chrome-stable')
+  ?? (process.platform === 'win32' ? `${process.env.PROGRAMFILES}\\Google\\Chrome\\Application\\chrome.exe`
+    : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/google-chrome-stable')
 export const hasChrome = existsSync(CHROME)
 
 /** Serves the source to a real Chrome, because canvas text needs a real font engine. */

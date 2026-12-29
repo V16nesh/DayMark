@@ -8,6 +8,7 @@ import { _electron } from 'playwright-core'
 const out = process.argv[2] ?? 'test-output'
 const installed = process.argv[3]
 const windows = process.platform === 'win32'
+const mac = process.platform === 'darwin'
 mkdirSync(out, { recursive: true })
 const data = mkdtempSync(join(tmpdir(), 'daymark-app-'))
 const saved = () => JSON.parse(readFileSync(join(data, 'calendar.json'), 'utf8'))
@@ -22,9 +23,10 @@ async function soon(test) {
     if (Date.now() > end) return false
   }
 }
-/** The real screen, because the window buttons of Windows are not part of the page. */
+/** The real screen, because the window buttons of Windows and macOS are not part of the page. */
 function screen(name) {
   if (windows) execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save('${resolve(out, name)}.png')`])
+  if (mac) execFileSync('screencapture', ['-x', `${resolve(out, name)}.png`])
 }
 const autostart = (page) => page.locator('.settings-switch', { hasText: 'Start with the computer' })
 async function launch() {
@@ -58,8 +60,8 @@ try {
   check(await page.locator('#settings').isVisible(), 'the settings open')
   await page.screenshot({ path: `${out}/app-settings.png` })
   screen('screen-settings')
-  // Only the installed program may start with the computer, and only on Windows does this test leave a trace that the uninstaller has to remove.
-  if (installed && windows) await autostart(page).click()
+  // Only the installed program may start with the computer, and on Linux it would leave a file behind.
+  if (installed && (windows || mac)) await autostart(page).click()
   await page.keyboard.press('Escape')
   check(await soon(async () => !(await page.locator('#settings').isVisible())), 'and close')
   await app.close()
@@ -67,7 +69,24 @@ try {
   check((await page.locator('#todo').textContent()).includes('Test the app'), 'everything is still there after a restart')
   check((await page.locator('#events').textContent()).includes('Real event'), 'the event too')
   check((await page.evaluate(() => typeof window.require)) === 'undefined', 'the window has no access to Node')
-  if (installed && windows) check((await autostart(page).getAttribute('aria-checked')) === 'true', 'and it still starts with the computer')
+  if (installed && (windows || mac)) check((await autostart(page).getAttribute('aria-checked')) === 'true', 'and it still starts with the computer')
+  if (mac) {
+    const shown = () => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().map((w) => w.isVisible()).join())
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].close())
+    check(await soon(async () => (await shown()) === 'false'), 'closing the window only hides it')
+    await app.evaluate(({ app }) => void app.emit('activate'))
+    check(await soon(async () => (await shown()) === 'true'), 'and a click in the Dock brings it back')
+    const roles = await app.evaluate(({ Menu }) => Menu.getApplicationMenu().items.flatMap((i) => i.submenu.items.map((j) => j.role)))
+    check(['copy', 'paste', 'quit'].every((r) => roles.includes(r)), 'copy, paste and quit are in the menu')
+    // Only told, not checked: macOS first asks the user, and nobody answers here.
+    console.log('     a notification:', await app.evaluate(({ Notification }) => new Promise((done) => {
+      const note = new Notification({ title: 'Daymark', body: 'Test' })
+      note.on('show', () => done('shown'))
+      note.on('failed', (_e, error) => done(`failed: ${error}`))
+      setTimeout(() => done('no answer'), 5000)
+      note.show()
+    })))
+  }
   if (!windows) {
     const box = page.getByRole('textbox', { name: /to.?do|something/i }).first()
     chmodSync(data, 0o500)

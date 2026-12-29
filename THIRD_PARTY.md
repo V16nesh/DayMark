@@ -2,12 +2,13 @@
 
 Daymark itself is under the MIT License, see `LICENSE`. The installed app also
 contains the work of others, listed here. In the installed app the full licence
-texts are in `resources/licences`, next to this file.
+texts are in `resources/licences`, next to this file. On a Mac that is
+`Daymark.app/Contents/Resources/licences`.
 
 | Part | Used for | Licence |
 |---|---|---|
 | [Electron](https://github.com/electron/electron) | Runs the app | MIT |
-| Chromium, Node.js and the libraries inside Electron | Part of Electron | Various, see `LICENSES.chromium.html` next to the app |
+| Chromium, Node.js and the libraries inside Electron | Part of Electron | Various, see `LICENSES.chromium.html` next to the app, on a Mac in `Contents/Resources` |
 | [ical.js](https://github.com/kewisch/ical.js) | Reads calendar files | MPL-2.0 |
 | [Instrument Sans](https://github.com/Instrument/instrument-sans) | Font | SIL Open Font License 1.1 |
 

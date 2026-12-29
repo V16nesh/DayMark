@@ -44,3 +44,12 @@ it('on Windows, switched off in the Task Manager counts as off', () => {
   expect(getAutostart()).toBe(false)
   vi.unstubAllGlobals()
 })
+
+it('on a Mac, follows the login items', () => {
+  vi.stubGlobal('process', Object.create(process, { platform: { value: 'darwin' } }))
+  login.executableWillLaunchAtLogin = false
+  expect(getAutostart()).toBe(true)
+  login.openAtLogin = false
+  expect(getAutostart()).toBe(false)
+  vi.unstubAllGlobals()
+})

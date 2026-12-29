@@ -1,6 +1,7 @@
 # Builds the installers from out/, so run "npm run build" first:
 #   npx electron-builder --linux --publish never
 #   npx electron-builder --win --publish never
+#   npx electron-builder --mac --universal --publish never   (only on a Mac)
 #
 # Keep the id: changing it later makes Windows treat the app as a different one.
 appId: app.daymark.desktop
@@ -51,6 +52,21 @@ deb:
 win:
   target: [{ target: nsis, arch: [x64] }]
   artifactName: Daymark-${version}-windows-${arch}-setup.${ext}
+
+# Without an architecture here, "npm run package" builds for the Mac it runs on, and "--universal" for all.
+mac:
+  target: [dmg]
+  icon: build/icon-mac.png
+  category: public.app-category.productivity
+  artifactName: Daymark-${version}-mac-${arch}.${ext}
+  # "-" signs without an Apple certificate. Macs with an Apple chip refuse to run anything unsigned,
+  # but Apple hasn't checked the app, so macOS warns before the first start.
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+dmg:
+  title: Daymark
+  writeUpdateInfo: false
 
 # For one user, without asking for administrator rights.
 nsis:

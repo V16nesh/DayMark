@@ -29,7 +29,7 @@ input, textarea { user-select: text; }
 button, input { font: inherit; color: inherit; }
 
 #board { --gap: 18px; --between: 14px; --rail: 90px; position: fixed; inset: 0; display: grid; gap: var(--between); padding: 0 var(--between) var(--between) var(--rail); overflow: hidden auto; scrollbar-width: none; }
-/* Windows puts its buttons in the top corner. */
+/* Windows and macOS put their buttons in a top corner. */
 body.overlay-bar #board { padding-top: 26px; }
 body.overlay-bar #bar { display: block; position: fixed; inset: 0 150px auto 0; height: 26px; z-index: 4; -webkit-app-region: drag; }
 #bar { display: none; }
@@ -99,7 +99,7 @@ body.overlay-bar .page { padding-top: 48px; }
   background: linear-gradient(160deg, #ffffff1f, #ffffff0a 45%), #142652a6; backdrop-filter: blur(34px) saturate(1.4);
   box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 1px 0 #ffffff4d, 0 24px 60px #0a113066; }
 
-/* Below the buttons of Windows. */
+/* Below the buttons of the window. */
 body.overlay-bar #settings { top: 40px; height: min(640px, calc(100vh - 54px)); }
 body.overlay-bar #composer { top: 26px; }
 body.overlay-bar :is(#composer, .kit.composer) { max-height: calc(100vh - 54px); }

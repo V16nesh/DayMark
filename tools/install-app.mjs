@@ -1,6 +1,7 @@
 // Installs the app that "npm run install-app" has just built, so that it opens with a click on its icon.
 // Linux: an AppImage in ~/Applications and an entry in the app menu. Windows: opens the normal installer.
-// "npm run remove-app" takes it away again. What you entered in Daymark stays in both cases.
+// Mac: the app in ~/Applications.
+// "npm run remove-app" takes it away again. What you entered in Daymark stays in every case.
 import { spawnSync } from 'node:child_process'
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -58,4 +59,20 @@ StartupWMClass=daymark
     tell()
     console.log('Done. Daymark is in your app menu now.')
   }
-} else stop('Daymark has only been made for Linux and Windows.')
+} else if (process.platform === 'darwin') {
+  const program = join(homedir(), 'Applications/Daymark.app')
+  if (remove) {
+    rmSync(program, { recursive: true, force: true })
+    console.log('Daymark is removed. Your data is still in ~/Library/Application Support/Daymark.')
+  } else {
+    const built = [process.arch === 'arm64' ? 'mac-arm64' : 'mac', 'mac-universal'].map((folder) => at(`dist/${folder}/Daymark.app`)).find(existsSync)
+    if (!built) stop('The app is missing. Run "npm run install-app".')
+    mkdirSync(dirname(program), { recursive: true })
+    // ditto keeps the links and the signature inside the app. Copied first, so that a full disk doesn't cost the old version.
+    rmSync(`${program}.new`, { recursive: true, force: true })
+    if (spawnSync('ditto', [built, `${program}.new`], { stdio: 'inherit' }).status !== 0) stop('The app could not be copied.')
+    rmSync(program, { recursive: true, force: true })
+    renameSync(`${program}.new`, program)
+    console.log('Done. Daymark is in the Applications folder of your home folder. Spotlight finds it too.')
+  }
+} else stop('Daymark has only been made for Linux, Windows and Mac.')

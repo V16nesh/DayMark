@@ -14,6 +14,7 @@ const MIN = { width: 420, height: 560 }
 const REFRESH = 10 * 60_000
 const CREDIT = 'https://open-meteo.com/'
 const WINDOWS = process.platform === 'win32'
+const MAC = process.platform === 'darwin'
 /** The window buttons of Windows, which lie over the page. */
 const BUTTONS = { color: '#00000000', symbolColor: '#ffffff', height: 34 }
 const picture = (name: string) => join(import.meta.dirname, '../../build', name)
@@ -117,7 +118,8 @@ function open(): void {
     changed: (state) => win?.webContents.send('drive', state),
   }, store.read('calendar.json'))
   session.defaultSession.setPermissionRequestHandler((_wc, _p, answer) => answer(false))
-  Menu.setApplicationMenu(null)
+  // On a Mac, copy, paste and quit only have their keys through this menu.
+  Menu.setApplicationMenu(MAC ? Menu.buildFromTemplate(macMenu()) : null)
   wireIpc()
   createWindow()
   createTray()
@@ -127,6 +129,8 @@ function open(): void {
     win?.webContents.send('woke')
     setTimeout(refreshAll, 5000)
   })
+  app.on('activate', reveal)
+  app.on('before-quit', () => (quitting = true))
   app.on('will-quit', (e) => {
     if (unsaved) trySave()
     // The last changes should be there when the next computer opens. Three seconds at most.
@@ -144,6 +148,7 @@ function open(): void {
   })
 }
 
+let quitting = false
 let finishing = false
 /** Daymark was opened again while it was still finishing. A second copy can't start before this one has ended. */
 let reopen = false
@@ -226,6 +231,7 @@ function createWindow(): void {
     icon: picture(WINDOWS ? 'icon.ico' : 'icon.png'),
     autoHideMenuBar: true,
     ...(WINDOWS && { titleBarStyle: 'hidden' as const, titleBarOverlay: BUTTONS }),
+    ...(MAC && { titleBarStyle: 'hidden' as const, trafficLightPosition: { x: 14, y: 7 } }),
     webPreferences: {
       preload: join(import.meta.dirname, '../preload/preload.cjs'),
       contextIsolation: true,
@@ -245,7 +251,16 @@ function createWindow(): void {
     if (maximized) win?.maximize()
     win?.show()
   })
-  win.on('close', remember)
+  win.on('close', (e) => {
+    remember()
+    // On a Mac, closing the window doesn't end an app. It is only hidden, so the reminders still come.
+    if (!MAC || quitting) return
+    e.preventDefault()
+    if (!win?.isFullScreen()) return win?.hide()
+    // Hidden in full screen, it would leave a black screen behind.
+    win.once('leave-full-screen', () => win?.hide())
+    win.setFullScreen(false)
+  })
   // Windows ends the app on shutdown without 'will-quit'. There is no time left for the network, but for the disk there is.
   win.on('session-end', () => {
     remember()
@@ -288,6 +303,31 @@ const command = (c: Command) => () => {
   win?.webContents.send('command', c)
 }
 
+function macMenu(): MenuItemConstructorOptions[] {
+  return [
+    {
+      label: 'Daymark',
+      submenu: [
+        { role: 'about' },
+        { type: 'separator' },
+        { label: 'Settings…', accelerator: 'Cmd+,', click: command('settings') },
+        { type: 'separator' },
+        { role: 'services' },
+        { type: 'separator' },
+        { role: 'hide' },
+        { role: 'hideOthers' },
+        { role: 'unhide' },
+        { type: 'separator' },
+        { role: 'quit' },
+      ],
+    },
+    { role: 'fileMenu' },
+    { role: 'editMenu' },
+    { label: 'View', submenu: [{ role: 'togglefullscreen' }] },
+    { role: 'windowMenu' },
+  ]
+}
+
 function menuItems(): MenuItemConstructorOptions[] {
   const s = menuState
   return [
@@ -302,11 +342,12 @@ function menuItems(): MenuItemConstructorOptions[] {
 
 function createTray(): void {
   try {
-    const icon = nativeImage.createFromPath(picture(WINDOWS ? 'icon.ico' : 'tray.png'))
+    const icon = nativeImage.createFromPath(picture(WINDOWS ? 'icon.ico' : MAC ? 'trayTemplate.png' : 'tray.png'))
     if (icon.isEmpty()) return
     tray = new Tray(icon)
     tray.setToolTip('Daymark')
-    tray.on('click', () => reveal())
+    // On a Mac, a click opens the menu, and the window should not come up with it.
+    if (!MAC) tray.on('click', () => reveal())
     refreshTray()
   } catch {
     // Some Linux desktops have no tray. Everything in it is in the window too.
@@ -336,7 +377,7 @@ function wireIpc(): void {
   handle('load', (): NativeState => {
     void syncFeeds()
     void sync.sync()
-    return { saved: sync.shown(), revision: sync.revision, drive: sync.state(), autostart: getAutostart(), feeds: feeds.list(), canEncrypt: safeStorage.isEncryptionAvailable(), overlayBar: WINDOWS }
+    return { saved: sync.shown(), revision: sync.revision, drive: sync.state(), autostart: getAutostart(), feeds: feeds.list(), canEncrypt: safeStorage.isEncryptionAvailable(), overlayBar: WINDOWS || MAC }
   })
   ipcMain.on('save', (e, data: unknown, revision: unknown) => {
     if (!mine(e) || !data) return
@@ -374,11 +415,12 @@ function wireIpc(): void {
   })
   on('notify', ({ title, text }: { title: string; text: string }) => {
     if (!Notification.isSupported()) return
-    const note = new Notification({ title: String(title).slice(0, 200), body: String(text).slice(0, 400), icon: picture('icon.png') })
+    const note = new Notification({ title: String(title).slice(0, 200), body: String(text).slice(0, 400), ...(!MAC && { icon: picture('icon.png') }) })
     // Without a reference it could be cleaned up while it is still on the screen, and a click would do nothing.
     notes.add(note)
     setTimeout(() => notes.delete(note), 10 * 60_000)
     note.on('click', reveal)
+    note.on('failed', (_e, error) => console.error('Could not show a notification:', error))
     note.show()
   })
   on('open:help', () => void shell.openExternal('https://calendar.google.com/calendar/r/settings'))
