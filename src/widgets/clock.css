@@ -1,9 +1,10 @@
 /*
  * Lies directly on the sky, at the right edge. The root is a size container, so
  * every size follows the widget. A soft shadow in the blue of the evening keeps
- * the white readable where the sky is bright.
+ * the white readable where the sky is bright. macOS draws the letters and so the
+ * shadow thinner, which is why it is a little stronger than Linux would need.
  */
-.clock-box { box-sizing: border-box; height: 100%; padding: 0 10px 0 6px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 3cqh; color: var(--text-1); font: 500 13px/1.4 var(--text); text-shadow: 0 0 3px #14284699, 0 0 9px #142846cc, 0 0 18px #142846c4; }
+.clock-box { box-sizing: border-box; height: 100%; padding: 0 10px 0 6px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 3cqh; color: var(--text-1); font: 500 13px/1.4 var(--text); text-shadow: 0 0 3px #142846cc, 0 0 9px #142846f2, 0 0 18px #142846f2; }
 :where(.clock-box) :where(p) { margin: 0; }
 .clock-box [hidden] { display: none; }
 .clock-box :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }

@@ -155,7 +155,8 @@ describe.skipIf(!hasChrome)('focus and clock widgets', () => {
     expect(await time()).toBe('25:00')
     expect(await logged()).toBe(60)
     expect(await said()).toEqual(['start', 'tap', 'untick'])
-  })
+    // Forty minutes are played frame by frame, which takes a while on a slow computer.
+  }, 20_000)
 
   it('rings once after the computer slept through the end, and credits the session', async () => {
     await mount('focus', [380, 560])
@@ -272,7 +273,7 @@ describe.skipIf(!hasChrome)('focus and clock widgets', () => {
         expect(Math.abs(ends[0]! - ends[1]!)).toBeLessThan(1)
         const found = await contrasts()
         if (process.env.WIDGET_SHOTS) console.log(name, w, JSON.stringify(found))
-        for (const [part, ratio] of Object.entries(found)) expect(ratio, `${part} on ${sun}`).toBeGreaterThanOrEqual(/digit|colon|half/.test(part) ? 3 : 4.5)
+        for (const [part, ratio] of Object.entries(found)) expect.soft(ratio, `${part} on ${sun}`).toBeGreaterThanOrEqual(/digit|colon|half/.test(part) ? 3 : 4.5)
       }
     }
     await mount('focus', [290, 280], { sun })
