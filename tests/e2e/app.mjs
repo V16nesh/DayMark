@@ -98,6 +98,8 @@ try {
     chmodSync(data, 0o700)
     await page.waitForTimeout(11000)
     check(JSON.stringify(saved()).includes('during trouble'), 'and it is saved by itself once that works again')
+    // The sky has long faded in by now, also on a slow computer.
+    await page.screenshot({ path: `${out}/app-last.png` })
   }
   await app.close()
 } finally {

@@ -228,7 +228,8 @@ export const create: CreateWidget = (root, host) => {
 
   const near = (value: number, to: number, rate: number) => (Math.abs(to - value) < 0.004 ? to : value + (to - value) * rate)
   function step(now: number): void {
-    const dt = Math.min(0.1, (now - last) / 1000)
+    // A frame may have begun before it was asked for. Going back in time would show the picture inverted.
+    const dt = Math.min(0.1, Math.max(0, now - last) / 1000)
     last = now
     if (glide) {
       const t = Math.min(1, Math.max(0, (now - glide.start) / glide.ms))
