@@ -32,15 +32,24 @@ describe.skipIf(!hasChrome)('the calendar page', () => {
     })`)
   }
   const first = async () => ((await page.evaluate('window.m.host.events().items')) as OwnEvent[])[0]
+  /** On a slow computer the page may still paint once more. That ends a drag on purpose, so only then it is done again. */
   async function dragADay(down = 0) {
-    const block = page.locator('.cal-block').first()
-    await block.scrollIntoViewIfNeeded()
-    const { x, y } = (await block.boundingBox())!
-    const { width } = (await page.locator('.cal-column').first().boundingBox())!
-    await page.mouse.move(x + 12, y + 6)
-    await page.mouse.down()
-    await page.mouse.move(x + 12 + width, y + 6 + down, { steps: 6 })
-    await page.mouse.up()
+    for (let tries = 0; tries < 5; tries++) {
+      const { x, y, width } = await page.evaluate(() => {
+        const block = (window as any).grabbed = document.querySelector('.cal-block')!
+        block.scrollIntoView({ block: 'center' })
+        const { x, y } = block.getBoundingClientRect()
+        return { x, y, width: document.querySelector('.cal-column')!.getBoundingClientRect().width }
+      })
+      await page.mouse.move(x + 12, y + 6)
+      await page.mouse.down()
+      await page.mouse.move(x + 12 + width, y + 6 + down, { steps: 6 })
+      const interrupted = !(await page.evaluate('window.grabbed.isConnected'))
+      await page.mouse.up()
+      if (!interrupted) return
+      await page.evaluate('window.m.host.calls.composed.length = 0')
+    }
+    throw new Error('The page never stopped painting')
   }
 
   it.each([['09:15', '09:30'], ['09:10', '09:20'], ['20:00', '01:00'], ['12:00', '13:00'], ['12:00', null]])('keeps the length of %s–%s on another day', async (start, end) => {
