@@ -1,7 +1,7 @@
 import './app.css'
 import { bridge } from './bridge'
 import { dayInfo, todayKey } from './core/calendar'
-import { ownAgenda, remindersBetween, removeEvent, saveEvent } from './core/events'
+import { joinAgenda, ownAgenda, remindersBetween, removeEvent, saveEvent } from './core/events'
 import { dosesDue } from './core/health'
 import { agendaFor } from './core/ics'
 import { parseSaved } from './core/saved'
@@ -79,10 +79,8 @@ const info = (day: DayKey) => dayInfo(day, settings.birthday)
 function agenda(day: DayKey): AgendaItem[] {
   let items = agendas.get(day)
   if (!items) {
-    items = feeds
-      .flatMap((f) => (f.text ? agendaFor(f.text, day).map((e): AgendaItem => ({ ...e, id: `${f.id}:${e.id}` })) : []))
-      .concat(ownAgenda(ownEvents, day))
-      .sort((a, b) => (a.start ?? '').localeCompare(b.start ?? '') || a.title.localeCompare(b.title))
+    const connected = feeds.flatMap((f) => (f.text ? agendaFor(f.text, day).map((e): AgendaItem => ({ ...e, id: `${f.id}:${e.id}` })) : []))
+    items = joinAgenda(connected, ownAgenda(ownEvents, day))
     agendas.set(day, items)
   }
   return items

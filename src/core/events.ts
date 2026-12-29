@@ -101,6 +101,22 @@ export function ownAgenda(data: EventData, day: DayKey): AgendaItem[] {
   return found
 }
 
+/**
+ * One day's events from the connected calendars and the user's own together.
+ * What was also added to Google Calendar comes back from there. The own one stays, because it can be changed.
+ * Only an exact copy is left out: after a change on one side both show, as they really differ.
+ */
+export function joinAgenda(connected: AgendaItem[], own: AgendaItem[]): AgendaItem[] {
+  // Without an end, Google was given an hour.
+  const end = (e: AgendaItem) => e.end ?? (e.start && `${String((Number(e.start.slice(0, 2)) + 1) % 24).padStart(2, '0')}${e.start.slice(2)}`)
+  const key = (e: AgendaItem) => JSON.stringify([e.title, e.start, end(e)])
+  const mine = new Set(own.map(key))
+  return connected
+    .filter((e) => !mine.has(key(e)))
+    .concat(own)
+    .sort((a, b) => (a.start ?? '').localeCompare(b.start ?? '') || a.title.localeCompare(b.title))
+}
+
 export interface Reminder {
   /** Same for the same occurrence at the same time, so it is given once, and again after the event was moved. */
   key: string
